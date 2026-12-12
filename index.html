@@ -21,22 +21,37 @@ footer{border-top:1px solid var(--line);padding:30px 0 45px;color:var(--muted);f
 @media(max-width:760px){.nav{height:auto;min-height:68px;padding:12px 0;align-items:flex-start;flex-direction:column}nav{gap:14px}.hero{padding:62px 0 40px}.demo,.grid,.about-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:8px}.panel{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
-</head>
+<style>
+.hero{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;padding:56px 0 38px;gap:18px}
+.hero h1{font-size:clamp(42px,5.7vw,72px)}
+.hero .lead{font-size:17px}
+.sky{margin:0;background:radial-gradient(ellipse,#41359355,transparent 69%);min-width:0}
+.sky canvas{display:block;width:100%;aspect-ratio:1}
+.sky figcaption,.labs a{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sky figcaption{padding:0 7%;font:12px monospace;color:#bcbde5}
+.sky button,.source{color:#62efdf;background:none;border:0;cursor:pointer;font:14px system-ui;text-underline-offset:4px;padding:10px 0}
+.sky button:hover,.labs a:hover{color:white;background:#ffffff0a}
+.labs a{border-bottom:1px solid var(--line);padding:20px 0;text-decoration:none;color:var(--b)}
+.labs strong{color:var(--text);font-size:20px}
+.labs small{display:block;color:var(--muted);font-size:15px}
+@media(max-width:850px){.hero{grid-template-columns:100%;padding-top:34px}.sky{width:min(100%,440px);margin:auto}.hero .quick{display:none}}
+</style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#">kashif<span>.</span>dev</a><nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#documents">Documents</a><a href="#contact">Contact</a></nav></div></header>
 <main>
-<div class="wrap hero">
+<div class="wrap hero"><div>
 <span class="eyebrow"><i class="dot"></i> HYDERABAD, INDIA · B.TECH CSE (AI &amp; ML) · 2027</span>
-<h1>Building useful software at the intersection of <span class="gradient">AI and engineering.</span></h1>
-<p class="lead">I’m Kashif Hussain, a Computer Science student focused on AI/ML, Generative AI, Python and backend engineering. I enjoy connecting models, APIs, interfaces and validation into practical applications. Currently a Data Associate L1 Intern at Infotact Solutions.</p>
+<h1>Md. Kashif Hussain<br><span class="gradient">AI &amp; backend developer.</span></h1>
+<p class="lead">I build tools that turn images into 3D models and help browser tests recover when interfaces change. I’m currently a Data Associate L1 Intern at Infotact Solutions.</p>
 <div class="actions"><a class="btn primary" href="#work">Explore my work ↓</a><a class="btn" href="resume.pdf" target="_blank" rel="noopener">Open CV ↗</a><a class="btn" href="Cover-Letter.pdf" target="_blank" rel="noopener">Cover letter ↗</a></div>
 <div class="quick"><span>Flagship: PolyGen · In development</span><span>CGPA 8.4/10</span><span>Python · FastAPI · Flask</span><span>React · Three.js</span><span>Playwright · NLP</span></div>
 </div>
+<figure class="sky"><canvas width="500" height="500" aria-label="A skyline of violet and turquoise particles"></canvas><figcaption>01 / Particle skyline <button type="button">Pause motion</button></figcaption></figure></div>
 <section id="work" class="wrap">
 <div class="section-head"><div><div class="kicker">Selected work</div><h2>Projects &amp; system architecture</h2></div><p>Four distinct projects, each showing how its interface, services, models and data layer fit together.</p></div>
 <article class="panel flagship">
 <div class="flag-top"><span class="status">★ POLYGEN · FLAGSHIP PROJECT · IN DEVELOPMENT</span><span class="pill">Generative AI / 3D</span></div>
-<h3>PolyGen</h3>
+<h3>PolyGen</h3><a class="source" href="https://github.com/kashifhussaintech/PolyGen">View source ↗</a>
 <p>A text-to-3D and image-to-3D asset generation pipeline. The project connects an interactive React + Three.js workspace to FastAPI orchestration endpoints and a hosted Hugging Face ZeroGPU workflow running Shap-E. Generated assets are handled as GLB files and checked with mesh validation and geometry-based quality reports. This is an active development project, not a claim of production readiness.</p>
 <div class="tagrow"><span class="tag">React + Three.js</span><span class="tag">FastAPI</span><span class="tag">Hugging Face ZeroGPU</span><span class="tag">Shap-E</span><span class="tag">GLB</span><span class="tag">Trimesh / Geometry QA</span></div>
 <div class="demo">
@@ -47,10 +62,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 45px;color:var(--muted);f
 </article>
 <div class="grid" style="margin-top:16px">
 <article class="panel project"><div class="kicker">Internship project</div><h3>OmniSight</h3><p><b>Self-Healing UI Testing Platform.</b> Browser automation designed to discover DOM elements, recover semantic locators and validate test outcomes. Includes a React dashboard and SQLite execution history.</p><div class="tagrow"><span class="tag">Python</span><span class="tag">Playwright</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">SQLite</span></div><div class="arch"><h4>System architecture</h4><div class="flow"><div class="step">Python + Playwright Runner</div><span class="arrow">→</span><div class="step">DOM Discovery &amp; Semantic Locator Recovery</div><span class="arrow">→</span><div class="step">Confidence &amp; Outcome Validation</div><span class="arrow">→</span><div class="step">FastAPI REST Layer</div><span class="arrow">→</span><div class="step">SQLite Execution History + React Dashboard</div></div></div></article>
-<article class="panel project"><div class="kicker">NLP / Machine learning</div><h3>Fake News Detection</h3><p>Text classification workflow that preprocesses news content, extracts TF-IDF features and uses Logistic Regression to classify text through a Flask inference API.</p><div class="tagrow"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">TF-IDF</span><span class="tag">scikit-learn</span><span class="tag">Flask</span></div><div class="arch"><h4>System architecture</h4><div class="flow"><div class="step">Raw Text</div><span class="arrow">→</span><div class="step">Preprocessing &amp; TF-IDF Feature Extraction</div><span class="arrow">→</span><div class="step">Logistic Regression Classifier</div><span class="arrow">→</span><div class="step">Flask Inference API</div></div></div></article>
-<article class="panel project"><div class="kicker">Collaborative project</div><h3>GeneNet</h3><p>Bioinformatics explorer with a React/JavaScript interface, Flask API and SQLite response cache. Parameterized queries and TTL expiry timestamps support safer, time-bounded cache access.</p><div class="tagrow"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">Flask</span><span class="tag">SQLite</span></div><div class="arch"><h4>System architecture</h4><div class="flow"><div class="step">React / JS UI</div><span class="arrow">→</span><div class="step">Flask API</div><span class="arrow">→</span><div class="step">SQLite Response Cache<br><small>Parameterized Queries &amp; TTL Expiry Timestamps</small></div></div></div></article>
+<article class="panel project"><div class="kicker">NLP / Machine learning</div><h3>Fake News Detection</h3><a class="source" href="https://github.com/kashifhussaintech/fake-news-detection">View source ↗</a><p>Text classification workflow that preprocesses news content, extracts TF-IDF features and uses Logistic Regression to classify text through a Flask inference API.</p><div class="tagrow"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">TF-IDF</span><span class="tag">scikit-learn</span><span class="tag">Flask</span></div><div class="arch"><h4>System architecture</h4><div class="flow"><div class="step">Raw Text</div><span class="arrow">→</span><div class="step">Preprocessing &amp; TF-IDF Feature Extraction</div><span class="arrow">→</span><div class="step">Logistic Regression Classifier</div><span class="arrow">→</span><div class="step">Flask Inference API</div></div></div></article>
+<article class="panel project"><div class="kicker">Collaborative project</div><h3>GeneNet</h3><a class="source" href="https://github.com/kashifhussaintech/GeneNet">View source ↗</a><p>Bioinformatics explorer with a React/JavaScript interface, Flask API and SQLite response cache. Parameterized queries and TTL expiry timestamps support safer, time-bounded cache access.</p><div class="tagrow"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">Flask</span><span class="tag">SQLite</span></div><div class="arch"><h4>System architecture</h4><div class="flow"><div class="step">React / JS UI</div><span class="arrow">→</span><div class="step">Flask API</div><span class="arrow">→</span><div class="step">SQLite Response Cache<br><small>Parameterized Queries &amp; TTL Expiry Timestamps</small></div></div></div></article>
 </div>
 </section>
+<section class="wrap labs"><div class="kicker">More on GitHub</div><h2>Experiments</h2>
+<a href="https://github.com/kashifhussaintech/support-agent-hindsight"><div><strong>SupportMemory</strong><small>A support agent that remembers earlier conversations using Hindsight.</small></div>↗</a>
+<a href="https://github.com/kashifhussaintech/neon-snake-beats"><div><strong>Neon Snake Beats</strong><small>A browser game experiment with neon visuals.</small></div>↗</a></section>
 <section id="experience" class="wrap"><div class="section-head"><div><div class="kicker">Experience &amp; learning</div><h2>Where I’m building experience</h2></div></div><div class="timeline">
 <div class="timeline-item"><h3>Data Associate L1 Intern · Infotact Solutions</h3><small>Oct 2026 – Jan 2027 · Remote</small><p>Contributing to OmniSight, a self-healing UI testing platform, and developing PolyGen, a generative 3D asset workflow. Work spans Python automation, FastAPI integration, React interfaces, validation and iterative testing.</p></div>
 <div class="timeline-item"><h3>ServiceNow Developer Program · Self-paced learning</h3><small>Aug 2025 – Jul 2026</small><p>Completed learning paths across CSA, CAD and CIS-Discovery topics. These are learning-path completions, not exam-earned certifications.</p></div>
@@ -68,4 +86,68 @@ function setMode(next){mode=next;textMode.setAttribute('aria-pressed',String(nex
 textMode.addEventListener('click',()=>setMode('text'));imageMode.addEventListener('click',()=>setMode('image'));
 document.getElementById('previewBtn').addEventListener('click',()=>{const input=mode==='text'?document.getElementById('prompt').value.trim():document.getElementById('imageName').value.trim();out.textContent=(mode==='text'?'Text-to-3D':'Image-to-3D')+' preview'+(input?' for “'+input+'”':'')+': React/Three.js workspace → FastAPI → Hugging Face ZeroGPU (Shap-E) → GLB validation → geometry QA report. This is a UI preview; no generation job was submitted.'});
 </script>
-</body></html>
+<script>
+(()=>{
+ const canvas=document.querySelector('.sky canvas'),ctx=canvas.getContext('2d'),button=document.querySelector('.sky button')
+ const scale=Math.min(2,devicePixelRatio)
+ canvas.width=canvas.height=500*scale
+ ctx.scale(scale,scale)
+ const dots=[],rand=Math.random
+ function dot(x,y,z,color,size){
+   dots.push({x,y,z,color,size,seed:rand()})
+ }
+ for(let x=-150;x<=150;x+=10)for(let y=-150;y<=150;y+=10)dot(x,y,0,'#917aff',1.4)
+ function tower(x,y,w,h){
+   for(let i=0;i<=w;i+=5)for(let j=0;j<=w;j+=5){
+     const edge=i===w||j===w
+     dot(x+i,y+j,h,'#d4ecff',edge?2.3:1.1)
+     if(edge)for(let z=0;z<h;z+=6){
+       const corner=i*j===0||i===j
+       if(corner||rand()>.2)dot(x+i,y+j,z,corner?'#d9fcff':i===w?'#46efdf':'#a38aff',corner?2.2:1.9)
+     }
+   }
+ }
+ tower(-80,-85,80,270)
+ tower(-70,-75,60,306)
+ tower(-60,-65,40,330)
+ for(let z=330;z<369;z+=4)dot(-40,-45,z,'#fff',2)
+ tower(-130,20,65,144)
+ tower(-120,30,45,166)
+ tower(20,-125,70,198)
+ tower(30,-115,50,217)
+ tower(10,10,55,113)
+ tower(85,-20,40,68)
+ tower(-40,85,45,60)
+ for(let i=0;i<260;i++)dot(rand()*300-150,rand()*300-150,rand()*320,'#b5cfff',rand()*2)
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ let paused=reduce.matches,visible=false,time=paused?2000:0,last=0,frame,aim=0,angle=0
+ function draw(now){
+   if(last&&!paused)time+=Math.min(65,now-last)
+   last=now
+   angle+=(aim-angle)*.08
+   const a=.74+angle+.09*Math.sin(time/3400),c=Math.cos(a),s=Math.sin(a)
+   ctx.clearRect(0,0,500,500)
+   for(const p of dots){
+     const spread=Math.max(0,1-time/1400+p.seed*.32)**3
+     const x=250+p.x*c-p.y*s+spread*(p.seed-.5)*500
+     const y=384+(p.x*s+p.y*c)*.43-p.z+spread*300
+     ctx.fillStyle=p.color
+     ctx.globalAlpha=.67+.32*Math.sin(time/730+p.seed*40)
+     ctx.fillRect(x,y,p.size,p.size)
+   }
+   if(!paused&&visible)frame=requestAnimationFrame(draw)
+ }
+ function sync(){
+   cancelAnimationFrame(frame)
+   last=0
+   button.textContent=paused?'Play motion':'Pause motion'
+   draw(performance.now())
+ }
+ button.onclick=()=>{paused=!paused;time=Math.max(time,2000);sync()}
+ canvas.onpointermove=e=>{aim=(e.offsetX/canvas.clientWidth-.5)*.48}
+ canvas.onpointerleave=()=>{aim=0}
+ reduce.onchange=()=>{paused=reduce.matches;time=2000;sync()}
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas)
+ sync()
+})()
+</script></body></html>
