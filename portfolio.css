@@ -1040,3 +1040,53 @@ html.lenis {
     font-size: 24px;
   }
 }
+
+/* Local PDF downloads are usable even when motion scripts are unavailable. */
+.cv-link,
+.downloads a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cv-link .icon,
+.downloads .icon {
+  color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+.downloads {
+  margin-top: 30px;
+  max-width: 304px;
+  border-top: 1px solid var(--line);
+}
+.downloads a {
+  display: flex;
+  gap: 12px;
+  min-height: 54px;
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+.downloads a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.downloads span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+.letter p:has(+ .signature) {
+  margin-bottom: 8px;
+}
+.letter .signature {
+  margin-top: 0;
+}
+@media (max-width: 800px) {
+  .downloads {
+    margin-top: 22px;
+    max-width: 100%;
+  }
+}

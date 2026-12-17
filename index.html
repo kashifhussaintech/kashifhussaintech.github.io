@@ -73,6 +73,9 @@
         <path transform="rotate(120 16 16)" d="M16 1v30" />
         <path transform="rotate(150 16 16)" d="M16 1v30" />
       </symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+      </symbol>
       <symbol id="ne" viewBox="0 0 24 24">
         <path d="M5 19 19 5M6 5h13v13" />
       </symbol>
@@ -112,7 +115,15 @@
         </button>
         <nav id="nav" aria-label="Main">
           <a href="#work">Work</a><a href="#story">Story</a
-          ><a href="#proof">Proof</a><a href="#letter">Letter</a>
+          ><a href="#proof">Proof</a><a href="#letter">Letter</a
+          ><a
+            class="cv-link"
+            href="resume.pdf"
+            download="Mohammad_Kashif_Hussain_CV.pdf"
+            aria-label="Download CV (PDF)"
+            >CV
+            <svg class="icon" aria-hidden="true"><use href="#download" /></svg
+          ></a>
         </nav>
         <a class="contact-link" href="#contact"
           >Contact <svg aria-hidden="true" class="icon"><use href="#ne" /></svg
@@ -299,9 +310,10 @@
             <div class="n">01 · Flagship · In development</div>
             <h3 class="serif">PolyGen</h3>
             <p>
-              A text-to-3D generator. The UI and API run locally and hand the
-              heavy Shap-E inference to a Hugging Face ZeroGPU Space, then
-              return a GLB model you can rotate in the browser.
+              A text-to-3D and image-to-3D generator. The UI and API run locally
+              and hand the heavy Shap-E inference to a Hugging Face ZeroGPU
+              Space, then return a GLB model you can rotate and download. A mesh
+              report shows dimensions and geometry warnings.
             </p>
             <div class="tags">
               <span>Python</span><span>FastAPI</span><span>React</span
@@ -376,12 +388,11 @@
             <div class="n">02</div>
             <h3 class="serif">OmniSight</h3>
             <p>
-              An autonomous UI self-healing agent. It visually spots UI bugs
-              such as overlapping elements in staging builds, writes CSS/React
-              fixes and opens GitHub Pull Requests. <b>My part:</b> built during
-              my Generative AI internship at Infotact Solutions, covering
-              browser automation, FastAPI endpoints, the React dashboard and
-              SQLite run tracking. A recorded demo exists.
+              When a page changes, OmniSight helps browser tests find elements
+              again and checks that each action still works. <b>My part:</b> I
+              built locator recovery and validation with Python and Playwright
+              at Infotact Solutions, connected FastAPI to a React dashboard and
+              stored run history in SQLite.
             </p>
             <div class="tags">
               <span>Python</span><span>Playwright</span><span>FastAPI</span
@@ -389,13 +400,7 @@
               ><span>AutoGen</span><span>Vision-language models</span>
             </div>
             <div class="links">
-              <a
-                class="lnk"
-                href="https://github.com/kashifhussaintech/OmniSight"
-                target="_blank"
-                rel="noopener"
-                >GitHub repo →</a
-              >
+              <a class="lnk" href="#letter">How I test repairs →</a>
             </div>
           </article>
           <article class="door">
@@ -546,23 +551,23 @@
         </div>
         <ul class="tl">
           <li class="rv">
-            <div class="when">2026 — Now</div>
+            <div class="when">Oct 2026 — Now</div>
             <h3 class="serif">Generative AI Intern</h3>
-            <div class="org">Infotact Solutions</div>
+            <div class="org">Infotact Solutions · Remote</div>
             <p>
-              Building OmniSight, a multimodal agent that finds UI bugs in
-              staging builds, drafts the fix and opens a Pull Request. I work on
-              browser automation, FastAPI endpoints, the React dashboard and
-              SQLite run tracking.
+              I work on OmniSight, a browser testing tool that recovers broken
+              locators. I write automated tests for the recovery logic and
+              FastAPI endpoints and connect the results to a React dashboard.
             </p>
           </li>
           <li class="rv">
-            <div class="when">2025 — 2026</div>
-            <h3 class="serif">ServiceNow Developer</h3>
+            <div class="when">Aug 2025 — Jul 2026</div>
+            <h3 class="serif">ServiceNow Developer Program</h3>
             <div class="org">Self-paced</div>
             <p>
-              Learning the ServiceNow platform on my own and earning the CSA,
-              CAD and CIS-DF certifications.
+              I practised platform administration, app development and Discovery
+              in the ServiceNow Developer Program. I also earned the CSA, CAD
+              and CIS-Discovery certifications.
             </p>
           </li>
           <li class="rv">
@@ -574,7 +579,7 @@
             <p>One of many hackathons I entered, listed below.</p>
           </li>
           <li class="rv">
-            <div class="when">2023 — 2027</div>
+            <div class="when">2023 — Aug 2027 (expected)</div>
             <h3 class="serif">B.Tech, CSM</h3>
             <div class="org">
               CMR College of Engineering &amp; Technology · CGPA 8.4
@@ -597,7 +602,10 @@
                 <li>Salesforce Agentforce Specialist</li>
                 <li>ServiceNow Certified System Administrator (CSA)</li>
                 <li>ServiceNow Certified Application Developer (CAD)</li>
-                <li>ServiceNow CIS-Discovery Foundation (CMDB &amp; CSDM)</li>
+                <li>
+                  ServiceNow Certified Implementation Specialist – Discovery
+                  (CIS-Discovery)
+                </li>
                 <li>Cisco: Introduction to Modern AI · Jan 2026</li>
                 <li>Cisco: Introduction to Data Science · Jan 2026</li>
                 <li>Cisco: Networking Basics · Jan 2026</li>
@@ -607,8 +615,10 @@
               </ul>
             </div>
             <div class="card rv">
-              <h3 class="serif">Hackathons</h3>
+              <h3 class="serif">Coding &amp; hackathons</h3>
               <ul>
+                <li>Solved 200+ problems on LeetCode.</li>
+                <li>Participated in CodeChef programming contests.</li>
                 <li>
                   3SVK National Cloud Innovation Challenge · Top 200 (idea), Top
                   150 (prototype, 30 Apr 2026)
@@ -659,44 +669,60 @@
         <div class="rv">
           <div class="eyebrow">Cover letter</div>
           <h2>Why I'm a good fit</h2>
+          <div class="downloads" role="group" aria-label="PDF downloads">
+            <a href="resume.pdf" download="Mohammad_Kashif_Hussain_CV.pdf"
+              ><svg class="icon" aria-hidden="true">
+                <use href="#download" /></svg
+              >Download CV <span>PDF</span></a
+            >
+            <a
+              href="Cover-Letter.pdf"
+              download="Mohammad_Kashif_Hussain_Cover_Letter.pdf"
+              ><svg class="icon" aria-hidden="true">
+                <use href="#download" /></svg
+              >Download cover letter <span>PDF</span></a
+            >
+          </div>
         </div>
         <div class="letter rv">
           <p>Dear Hiring Team,</p>
           <p>
-            I'm Mohammad Kashif Hussain, a final-year B.Tech CSM student at CMR
-            College of Engineering &amp; Technology in Hyderabad. I'm looking
-            for a paid internship or a full-time role in AI, machine learning or
-            generative AI.
+            I’m a final-year computer science student specialising in AI and
+            machine learning at CMR College of Engineering &amp; Technology in
+            Hyderabad. I’m looking for a paid internship or a full-time role
+            where I can build AI tools that people can use in a browser.
           </p>
           <p>
-            The short version of why I'm a good fit: I challenge my own wits and
-            keep working until I've surpassed them. I pick problems slightly
-            beyond what I can do today, and I stay on them until I can. PolyGen
-            is the clearest example. It is a text-to-3D platform with a React
-            and Three.js frontend, a FastAPI backend and Shap-E running on a
-            Hugging Face Space. I had not built most of that stack before I
-            started. It is still in development, and I would rather say so
-            plainly than call it finished.
+            One of my favourite parts of building PolyGen was figuring out what
+            happens after Shap-E generates a 3D object. You can rotate it on
+            screen, but it’s hard to tell how big it is or whether there’s a
+            problem with the mesh. I added a report that shows the dimensions
+            and flags geometry issues so you can check the result before
+            downloading it.
           </p>
           <p>
-            The same habit is why I keep entering hackathons: the 3SVK Cloud
-            Innovation Challenge (Top 200, then Top 150), AVEVA at IIT
-            Hyderabad, the KPMG Student Hackathon on ServiceNow and several
-            more. It is also why I'm learning ServiceNow on my own, and why I'm
-            currently a Generative AI intern at Infotact Solutions.
+            I built the viewer with React and Three.js and connected it to a
+            Python backend using FastAPI. The viewer runs locally, while Shap-E
+            runs on Hugging Face ZeroGPU. I learned much of that stack as I
+            went, and I’m still developing both the text-to-3D and image-to-3D
+            workflows.
           </p>
           <p>
-            Away from the keyboard, I'm very proficient in calligraphy, doodling
-            and scribbling, and I take part in other co-curricular activities.
-            Those give me patience, a steady hand and an eye for detail. They
-            show in how I design interfaces and how I explain an idea on a page.
+            As a Generative AI Intern at Infotact Solutions, I work on
+            OmniSight, a browser testing tool. Say a page changes and a test can
+            no longer find the button it needs. How do you know it’s safe to
+            click a replacement? I use Python and Playwright to rank possible
+            matches and check what happens after the click. I also connected the
+            test history to a React dashboard so we can trace a failed run.
           </p>
           <p>
-            I'm available for on-site work in Hyderabad and for remote roles. My
-            GitHub, LinkedIn and this portfolio are linked below, and I would be
-            glad to talk.
+            I’d love to bring that same attention to testing and usability to
+            your team. I’m available for on-site work in Hyderabad or remote
+            work, and I’d be happy to walk you through a PolyGen example, from
+            the first prompt to the downloadable 3D file.
           </p>
           <p>Thank you for your time.</p>
+          <p>Sincerely,</p>
           <address class="signature">
             <img
               src="kashif.jpg"
@@ -753,7 +779,8 @@
       </section>
     </main>
     <footer class="wrap">
-      <span>© 2026 Mohammad Kashif Hussain · Designed and built by Kashif ·</span
+      <span
+        >© 2026 Mohammad Kashif Hussain · Designed and built by Kashif ·</span
       ><a href="#hero">Back to top ↑</a>
     </footer>
     <dialog id="modal" aria-labelledby="mt">
