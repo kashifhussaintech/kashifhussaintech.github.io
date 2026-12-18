@@ -184,8 +184,6 @@ footer,
 .logo .icon {
   width: 30px;
   height: 30px;
-  color: var(--accent);
-  stroke-linecap: butt;
 }
 nav {
   gap: clamp(24px, 3vw, 52px);
