@@ -80,7 +80,7 @@ function setupWork() {
 }
 
 function setupContact() {
-  const modal = document.querySelector("dialog");
+  const modal = document.querySelector("#modal");
   const send = document.querySelector("#send");
   const message = document.querySelector("#msg");
   const chips = [...modal.querySelectorAll(".opts button")];

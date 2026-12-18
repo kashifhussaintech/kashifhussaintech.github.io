@@ -51,6 +51,8 @@
     </script>
     <script src="portfolio.js" defer></script>
     <script src="motion.js" defer></script>
+    <link rel="stylesheet" href="editor.css" />
+    <script type="module" src="editor.js"></script>
   </head>
   <body>
     <svg
@@ -119,9 +121,9 @@
           ><a
             class="cv-link"
             href="resume.pdf"
-            download="Mohammad_Kashif_Hussain_CV.pdf"
-            aria-label="Download CV (PDF)"
-            >CV
+            download="Mohammad_Kashif_Hussain_Resume.pdf"
+            aria-label="Download résumé (PDF)"
+            >Résumé
             <svg class="icon" aria-hidden="true"><use href="#download" /></svg
           ></a>
         </nav>
@@ -134,7 +136,9 @@
       <section id="hero" class="wrap" aria-labelledby="title">
         <div class="hero-grid">
           <div class="intro">
-            <div class="eyebrow">Portfolio · AI / ML · Python</div>
+            <div class="shell-label">
+              <b>&gt;_</b> kashif@hyderabad <span>~/portfolio</span>
+            </div>
             <h1 id="title">
               Hi, I'm Kashif.<br />
               I build
@@ -167,9 +171,18 @@
                 <svg aria-hidden="true" class="icon"><use href="#right" /></svg
               ></a>
             </div>
+            <div class="toolstrip" hidden>
+              <button class="launch" aria-haspopup="dialog">
+                <span>&gt;_</span> Open terminal <kbd>Enter ↵</kbd>
+              </button>
+              <button class="theme-launch" aria-haspopup="dialog">
+                :theme
+              </button>
+            </div>
           </div>
           <figure>
             <div class="stage">
+              <pre aria-hidden="true" class="code-wall"></pre>
               <div class="sun"></div>
               <svg class="orbit" viewBox="0 0 500 500" aria-hidden="true">
                 <circle cx="250" cy="250" r="223" stroke-dasharray="2 6" />
@@ -234,7 +247,7 @@
         <div class="wrap section-top rv">
           <div>
             <div class="eyebrow">Selected work</div>
-            <h2 id="work-title">Four projects, one door each</h2>
+            <h2 id="work-title">Five projects, one door each</h2>
           </div>
           <div class="controls">
             <button aria-label="Previous project" aria-controls="projects">
@@ -541,6 +554,34 @@
               >
             </div>
           </article>
+          <article class="door">
+            <svg class="art" viewBox="0 0 160 136" aria-hidden="true">
+              <ellipse cx="74" cy="29" rx="46" ry="17" />
+              <path
+                d="M28 29v69a46 17 0 0 0 86 9M120 29v29M28 47a46 17 0 0 0 92 0M28 64a46 17 0 0 0 60 16M28 82a46 17 0 0 0 63 16M28 91a46 17 0 0 0 70 15"
+              />
+              <path
+                d="M110 53l10 23 25 2-19 17 6 24-22-13-22 13 6-24-19-17 25-2zM110 53v36l35-11M110 89l22 30M110 89l-22 30M110 89 75 78"
+              />
+            </svg>
+            <div class="n">05 · Education</div>
+            <h3 class="serif">Bright Minds</h3>
+            <p>
+              Children earn a star each time they complete a learning level.
+              They can redeem their stars for shopping and food rewards.
+            </p>
+            <p>
+              <b>Individual contribution</b><br />I built the database that
+              records each child’s completed levels, earned stars and reward
+              redemptions.
+            </p>
+            <div class="tags">
+              <span>Database design</span><span>E-learning</span>
+            </div>
+            <div class="links">
+              <a class="lnk" href="#contact">Ask about Bright Minds →</a>
+            </div>
+          </article>
         </div>
         <div class="wrap scrollnote">Swipe or scroll sideways →</div>
       </section>
@@ -565,9 +606,9 @@
             <h3 class="serif">ServiceNow Developer Program</h3>
             <div class="org">Self-paced</div>
             <p>
-              I practised platform administration, app development and Discovery
-              in the ServiceNow Developer Program. I also earned the CSA, CAD
-              and CIS-Discovery certifications.
+              I built practice applications and configured workflows through the
+              self-paced ServiceNow Developer Program. I earned the CSA, CAD and
+              CIS-DF certifications.
             </p>
           </li>
           <li class="rv">
@@ -582,7 +623,7 @@
             <div class="when">2023 — Aug 2027 (expected)</div>
             <h3 class="serif">B.Tech, CSM</h3>
             <div class="org">
-              CMR College of Engineering &amp; Technology · CGPA 8.4
+              CMR College of Engineering &amp; Technology · CGPA 8.5/10
             </div>
             <p>
               Computer Science with AI and ML. This is where Python, data and
@@ -599,19 +640,32 @@
             <div class="card rv">
               <h3 class="serif">Certifications</h3>
               <ul>
-                <li>Salesforce Agentforce Specialist</li>
-                <li>ServiceNow Certified System Administrator (CSA)</li>
-                <li>ServiceNow Certified Application Developer (CAD)</li>
                 <li>
-                  ServiceNow Certified Implementation Specialist – Discovery
-                  (CIS-Discovery)
+                  ServiceNow Certified Implementation Specialist – Data
+                  Foundations (CMDB and CSDM) · CIS-DF · Jun 2026
                 </li>
-                <li>Cisco: Introduction to Modern AI · Jan 2026</li>
-                <li>Cisco: Introduction to Data Science · Jan 2026</li>
-                <li>Cisco: Networking Basics · Jan 2026</li>
-                <li>Infosys Springboard: Artificial Intelligence · Jan 2026</li>
-                <li>Gen AI (NASSCOM), SFJ Skill Development Program · 2026</li>
-                <li>Google Skills</li>
+                <li>
+                  ServiceNow Certified Application Developer (CAD) · May 2026
+                </li>
+                <li>
+                  ServiceNow Certified System Administrator (CSA) · Mar 2026
+                </li>
+                <li>Salesforce Certified Agentforce Specialist · Dec 2025</li>
+              </ul>
+              <h3 class="subhead">Training</h3>
+              <ul>
+                <li>
+                  ServiceNow Developer Program · Self-paced application
+                  development and platform administration
+                </li>
+                <li>
+                  Elevate Box · Five months of Python, React and FastAPI testing
+                </li>
+                <li>
+                  Smart Interviews · One year of Java programming and practical
+                  application development
+                </li>
+                <li>Wipro TalentNext · Software development fundamentals</li>
               </ul>
             </div>
             <div class="card rv">
@@ -629,7 +683,7 @@
                 </li>
                 <li>AVEVA AI/ML Hackathon, IIT Hyderabad · Team HackVerse</li>
                 <li>CodeStorm 2026</li>
-                <li>HackWithHyderabad 3.0</li>
+                <li>HackWithHyderabad 3.0 · Eight-hour hackathon · Oct 2026</li>
                 <li>Cognizant Technoverse Hackathon 2026</li>
                 <li>Samsung Solve for Tomorrow 2026</li>
                 <li>VJH 2k26 · Team Athercode</li>
@@ -642,7 +696,8 @@
             <div class="card rv">
               <h3 class="serif">Skills</h3>
               <ul>
-                <li>Python, FastAPI, Flask</li>
+                <li>Python, Java, Ruby, JavaScript, SQL</li>
+                <li>FastAPI, Flask, API testing</li>
                 <li>React, TypeScript, Vite, Tailwind, Three.js</li>
                 <li>Scikit-learn, NLTK, TF-IDF, NLP, BERT, Whisper</li>
                 <li>Hugging Face Spaces, Gradio, Shap-E</li>
@@ -654,7 +709,21 @@
               </ul>
             </div>
             <div class="card rv">
-              <h3 class="serif">Beyond code</h3>
+              <h3 class="serif">Coursework</h3>
+              <ul>
+                <li>
+                  Cisco Networking Academy · Introduction to Modern AI,
+                  Introduction to Data Science and Networking Basics · Jan 2026
+                </li>
+                <li>
+                  Infosys Springboard · Artificial Intelligence · Jan 2026
+                </li>
+                <li>Google Cloud Career Launchpad · Data Analytics</li>
+                <li>IBM · Data Analysis Using Python</li>
+                <li>Gen AI (NASSCOM), SFJ Skill Development Program · 2026</li>
+                <li>Google Skills</li>
+              </ul>
+              <h3 class="serif subhead">Beyond code</h3>
               <ul>
                 <li>Calligraphy</li>
                 <li>Doodling</li>
@@ -670,10 +739,14 @@
           <div class="eyebrow">Cover letter</div>
           <h2>Why I'm a good fit</h2>
           <div class="downloads" role="group" aria-label="PDF downloads">
-            <a href="resume.pdf" download="Mohammad_Kashif_Hussain_CV.pdf"
+            <a href="CV.pdf" download="Mohammad_Kashif_Hussain_Full_CV.pdf"
+              ><svg aria-hidden="true" class="icon">
+                <use href="#download" /></svg
+              >Full CV <span>PDF</span></a
+            ><a href="resume.pdf" download="Mohammad_Kashif_Hussain_Resume.pdf"
               ><svg class="icon" aria-hidden="true">
                 <use href="#download" /></svg
-              >Download CV <span>PDF</span></a
+              >One-page résumé <span>PDF</span></a
             >
             <a
               href="Cover-Letter.pdf"
@@ -687,41 +760,44 @@
         <div class="letter rv">
           <p>Dear Hiring Team,</p>
           <p>
-            I’m a final-year computer science student specialising in AI and
-            machine learning at CMR College of Engineering &amp; Technology in
-            Hyderabad. I’m looking for a paid internship or a full-time role
-            where I can build AI tools that people can use in a browser.
+            I’m a final-year computer science student at CMR College of
+            Engineering &amp; Technology in Hyderabad. I’m looking for a paid
+            internship or a full-time role where I can work on AI applications
+            and the Python services behind them.
           </p>
           <p>
-            One of my favourite parts of building PolyGen was figuring out what
-            happens after Shap-E generates a 3D object. You can rotate it on
-            screen, but it’s hard to tell how big it is or whether there’s a
-            problem with the mesh. I added a report that shows the dimensions
-            and flags geometry issues so you can check the result before
-            downloading it.
+            One question I keep coming back to is how someone can tell whether a
+            tool has done its job. I ran into that while building PolyGen. A 3D
+            object might look right when you rotate it in a browser, but that
+            tells you very little about its dimensions or the condition of its
+            mesh.
           </p>
           <p>
-            I built the viewer with React and Three.js and connected it to a
-            Python backend using FastAPI. The viewer runs locally, while Shap-E
-            runs on Hugging Face ZeroGPU. I learned much of that stack as I
-            went, and I’m still developing both the text-to-3D and image-to-3D
-            workflows.
+            I added a report so anyone reviewing a model can see its dimensions
+            and check for geometry issues before downloading it. I also built
+            the React and Three.js viewer and connected it through FastAPI to
+            Shap-E on Hugging Face ZeroGPU. I’m still developing the text and
+            image workflows.
           </p>
           <p>
-            As a Generative AI Intern at Infotact Solutions, I work on
-            OmniSight, a browser testing tool. Say a page changes and a test can
-            no longer find the button it needs. How do you know it’s safe to
-            click a replacement? I use Python and Playwright to rank possible
-            matches and check what happens after the click. I also connected the
-            test history to a React dashboard so we can trace a failed run.
+            At Infotact Solutions, I face a similar question as a Generative AI
+            Intern. If a page changes and a browser test clicks a different
+            button, how do we know the repair worked? In OmniSight, I use Python
+            and Playwright to rank possible matches and check what actually
+            happens after the click. I connected the test history to a dashboard
+            so we can look back at failures.
           </p>
           <p>
-            I’d love to bring that same attention to testing and usability to
-            your team. I’m available for on-site work in Hyderabad or remote
-            work, and I’d be happy to walk you through a PolyGen example, from
-            the first prompt to the downloadable 3D file.
+            I also built the database for Bright Minds, a learning platform for
+            children. Each level earns a star, and children can exchange their
+            stars for shopping and food rewards. My part was keeping track of
+            completed levels, earned stars and redemptions.
           </p>
-          <p>Thank you for your time.</p>
+          <p>
+            I’m available in Hyderabad or remotely. I’d be glad to show you how
+            I take a prompt through PolyGen or walk through a test repair in
+            OmniSight. Thank you for your time.
+          </p>
           <p>Sincerely,</p>
           <address class="signature">
             <img
@@ -806,6 +882,48 @@
           <a class="btn" id="send" rel="noopener">Write the email</a
           ><button class="btn ghost" id="close">Close</button>
         </div>
+      </div>
+    </dialog>
+
+    <dialog id="terminal" aria-label="Interactive portfolio terminal">
+      <div class="terminal-body">
+        <div class="terminal-top">
+          <strong><span>&gt;_</span> kashif<span>@</span>portfolio</strong>
+          <button class="themes">:theme</button>
+          <button class="quit" aria-label="Close terminal">Esc ×</button>
+        </div>
+        <div class="workspace">
+          <div
+            class="file-list"
+            aria-label="Portfolio files"
+            role="group"
+          ></div>
+          <div class="file-pane" tabindex="0" aria-label="File content">
+            <div class="path"></div>
+            <div id="output" aria-live="polite"></div>
+          </div>
+          <aside class="monitor" aria-hidden="true">
+            <div class="eye-host"></div>
+            <div class="desk"></div>
+          </aside>
+        </div>
+        <div class="modebar">
+          <b>NORMAL</b><span class="filename"></span
+          ><span class="shortcuts">j / k navigate · Enter open · :help</span>
+        </div>
+        <form id="command">
+          <label for="input">:</label
+          ><input
+            id="input"
+            placeholder="Type help for commands"
+            aria-label="Terminal command"
+            autocomplete="off"
+            maxlength="100"
+            spellcheck="false"
+            autocapitalize="off"
+          /><button>Run ↵</button>
+        </form>
+        <canvas class="overlay" aria-hidden="true"></canvas>
       </div>
     </dialog>
   </body>

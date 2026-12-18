@@ -2,7 +2,7 @@
 (() => {
   const desktop = matchMedia("(min-width: 901px) and (pointer: fine)");
   const net = document.querySelector("#network");
-  const dialog = document.querySelector("dialog");
+  const dialogs = document.querySelectorAll("dialog");
   const libraries = new Map();
   function load(path, integrity) {
     if (!libraries.has(path)) {
@@ -86,14 +86,16 @@
       scroll = new Lenis({
         autoRaf: true,
         lerp: 0.14,
-        prevent: (node) => node === dialog || node.id === "projects",
+        prevent: (node) => node.tagName === "DIALOG" || node.id === "projects",
       });
     }
   }
-  new MutationObserver(() => {
-    if (dialog.open) scroll?.stop();
+  const syncScroll = new MutationObserver(() => {
+    if (document.querySelector("dialog[open]")) scroll?.stop();
     else scroll?.start();
-  }).observe(dialog, { attributes: true, attributeFilter: ["open"] });
+  });
+  for (const dialog of dialogs)
+    syncScroll.observe(dialog, { attributes: true, attributeFilter: ["open"] });
 
   let inView = false,
     effect;

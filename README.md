@@ -13,3 +13,9 @@ Static portfolio for [kashifhussaintech.github.io](https://kashifhussaintech.git
 `motion.js` progressively enhances native navigation. It uses integrity-checked CDN releases of [Lenis](https://github.com/darkroomengineering/lenis) and [GSAP](https://github.com/greensock/GSAP). The entrance and buttons are vanilla interpretations of [React Bits](https://github.com/DavidHDev/react-bits) BlurText and Magnet. [Vanta NET](https://github.com/tengbao/vanta) and Three.js load at Contact on eligible desktops. The effects can fail independently of the content, contact dialog and particle canvas.
 
 Check keyboard navigation, focus return after Escape, card scrolling, local time, and reduced motion before merging. Test at 360px as well as desktop width.
+
+## Terminal mode
+
+Use **Open terminal** or press Enter on the page. Press j/k to select files, Enter to read, : to type, or Escape to return to the main page. Commands include help, whoami, projects, skills, experience, documents, contact, theme and q. No user input is executed. The project, training and download panels use the same HTML as the main page.
+
+The keyboard and ASCII eye in watch.js and the eight additional palettes in schemes.js adapt [Pavan Joshi's developer portfolio template](https://github.com/pavanjoshi914/dev-portfolio-template/tree/5ab02d3732f9ad7c8ed53882813d2f387aa27bb6), under the [MIT license](TEMPLATE-LICENSE.txt). The activity panel uses a dated snapshot of Kashif’s public GitHub contribution calendar. No analytics service or GitHub credentials are needed.
