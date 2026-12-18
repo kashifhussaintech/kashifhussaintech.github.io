@@ -4,7 +4,7 @@ Static portfolio for [kashifhussaintech.github.io](https://kashifhussaintech.git
 
 ## Contact and portrait
 
-- The empty `EMAIL` constant in `portfolio.js` selects LinkedIn. The copy button includes the topic and message. A configured address enables mailto and is public in the JavaScript source.
+- The `EMAIL` constant in `portfolio.js` supplies the public email links in the hero, Contact section and terminal. Hire me opens a mailto draft with the selected topic and message. Clear the constant to fall back to LinkedIn.
 - The embedded transparent 280 × 580 PNG and signature crop come from the owner's photo. The cutout was made offline with a seeded OpenCV GrabCut mask, component filtering and edge cleanup. The browser samples it every three pixels. The original JPEG is not published.
 - The canvas handles touch and pointer interaction, caps the pixel ratio at two, and pauses when settled or offscreen. Reduced motion skips the intro, smooth scrolling, reveals and interactive effects.
 
