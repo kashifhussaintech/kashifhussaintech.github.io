@@ -73,6 +73,25 @@ kbd {
 #command label {
   color: var(--accent);
 }
+.shell-label {
+  flex-wrap: wrap;
+}
+[data-email],
+#output a {
+  overflow-wrap: anywhere;
+}
+#contact-email {
+  display: inline-block;
+  color: var(--accent);
+  margin-bottom: 24px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 460px) {
+  .shell-label span {
+    display: none;
+  }
+}
 .shell-label span {
   color: var(--muted);
 }

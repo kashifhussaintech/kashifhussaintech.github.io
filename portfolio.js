@@ -1,4 +1,4 @@
-const EMAIL = "";
+const EMAIL = "kashifhussaintech77@gmail.com";
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 function startLoader() {
@@ -82,6 +82,13 @@ function setupWork() {
 function setupContact() {
   const modal = document.querySelector("#modal");
   const send = document.querySelector("#send");
+  if (EMAIL) {
+    for (const link of document.querySelectorAll("[data-email]")) {
+      link.textContent = EMAIL;
+      link.href = "mailto:" + EMAIL;
+      link.hidden = false;
+    }
+  }
   const message = document.querySelector("#msg");
   const chips = [...modal.querySelectorAll(".opts button")];
   document.querySelectorAll("[data-open]").forEach((button) => {

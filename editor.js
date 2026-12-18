@@ -121,6 +121,9 @@ files.set("contact", () => {
   section(
     "Contact",
     node("p", $("#contact .lede").textContent.trim()),
+    ...($("#contact-email").hidden
+      ? []
+      : [link($("#contact-email").textContent, $("#contact-email").href)]),
     link("LinkedIn ↗", $("#linkedin").href),
     link("GitHub ↗", "https://github.com/kashifhussaintech"),
     action("Hire me ↗", () => {
