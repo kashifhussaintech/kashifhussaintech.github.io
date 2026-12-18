@@ -1,0 +1,472 @@
+:root {
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --green: #8bcc9e;
+  --blue: #90c3de;
+  --gold: #ecd4a3;
+  --pink: #deb2df;
+  --ink: var(--fg);
+}
+:root[data-scheme] {
+  --card: color-mix(in srgb, var(--bg) 95%, var(--fg));
+  --muted: color-mix(in srgb, var(--fg) 66%, var(--bg));
+  --copy: color-mix(in srgb, var(--fg) 80%, var(--bg));
+  --line: color-mix(in srgb, var(--bg) 80%, var(--fg));
+}
+:root[data-scheme="paper"] {
+  color-scheme: light;
+}
+:root[data-scheme="paper"] #network {
+  display: none;
+}
+:root[data-scheme="paper"] .dot {
+  background: #2f6f4f;
+}
+:root[data-scheme] .letter {
+  color: var(--copy);
+}
+:root[data-scheme] .btn:not(.ghost):hover {
+  color: var(--bg);
+  background: var(--fg);
+}
+:root[data-scheme] .sun {
+  background: radial-gradient(
+    circle at 32% 15%,
+    color-mix(in srgb, var(--accent) 76%, white),
+    var(--accent) 40%,
+    color-mix(in srgb, var(--accent) 56%, black) 92%
+  );
+}
+:root[data-scheme] .art rect {
+  fill: var(--card);
+}
+:root[data-scheme] .orbit {
+  stroke: var(--accent);
+}
+:root[data-scheme] .orbit ellipse {
+  stroke: var(--fg);
+}
+.card .subhead {
+  margin-top: 30px;
+}
+.shell-label,
+.toolstrip,
+.code-wall,
+#terminal,
+#terminal button,
+#terminal input,
+#terminal h2,
+#terminal h3,
+kbd {
+  font-family: var(--mono);
+}
+.shell-label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--green);
+  margin-bottom: 22px;
+}
+.shell-label b,
+.launch span,
+.terminal-top span,
+#command label {
+  color: var(--accent);
+}
+.shell-label span {
+  color: var(--muted);
+}
+.code-wall {
+  position: absolute;
+  inset: 1% -2%;
+  overflow: hidden;
+  font-size: clamp(10px, 0.98vw, 14px);
+  line-height: 1.6;
+  z-index: -3;
+  margin: 0;
+  mask-image: radial-gradient(ellipse, #000 56%, transparent 75%);
+  color: var(--muted);
+  opacity: 0.38;
+  user-select: none;
+}
+.code-wall span:nth-child(3n) {
+  color: var(--green);
+}
+.code-wall span:nth-child(5n) {
+  color: var(--accent);
+}
+.code-wall span {
+  display: block;
+  animation: drift 22s linear infinite alternate;
+}
+@keyframes drift {
+  to {
+    transform: translateY(-12em);
+  }
+}
+.toolstrip {
+  margin-top: 17px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--copy);
+}
+.toolstrip button {
+  min-height: 40px;
+}
+.launch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.toolstrip button:hover,
+#terminal button:hover,
+#terminal a:hover {
+  color: var(--accent);
+}
+kbd {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 3px 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.theme-launch {
+  color: var(--accent);
+}
+#terminal {
+  background: var(--bg);
+  color: var(--fg);
+  padding: 0;
+  width: min(1200px, 95vw);
+  max-width: none;
+  height: min(760px, 91dvh);
+  max-height: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+#terminal::backdrop {
+  background: #080707de;
+  backdrop-filter: blur(6px);
+}
+.terminal-body {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+.terminal-top,
+.modebar,
+#command {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.terminal-top {
+  padding: 9px 20px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+.terminal-top strong {
+  margin-right: auto;
+  font-weight: 500;
+}
+#terminal button {
+  font-size: inherit;
+  min-height: 38px;
+}
+.themes {
+  color: var(--accent);
+}
+.terminal-top .quit {
+  color: var(--copy);
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 186px minmax(0, 1fr) 32%;
+  min-height: 0;
+}
+.file-list {
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  padding: 15px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.file-list button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  padding: 2px 12px;
+  color: var(--copy);
+  border-left: 2px solid transparent;
+}
+.file-list button span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.file-list button[aria-current="true"] {
+  background: var(--card);
+  color: var(--accent);
+  border-color: currentColor;
+}
+.file-list button.pointed span {
+  color: var(--accent);
+}
+.file-list button:focus-visible,
+.file-pane:focus-visible {
+  outline-offset: -3px;
+}
+.file-pane {
+  min-width: 0;
+  overflow: auto;
+  padding: 24px clamp(20px, 2.5vw, 40px);
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+.path {
+  color: var(--green);
+  margin-bottom: 24px;
+  font-size: 13px;
+}
+.path:before {
+  content: "$ cat ";
+  color: var(--accent);
+}
+#output h2 {
+  font-size: clamp(22px, 2.3vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
+#output h3 {
+  margin: 22px 0 8px;
+  color: var(--gold);
+  font-size: 16px;
+}
+#output h3:before {
+  content: "# ";
+}
+#output p,
+#output ul {
+  color: var(--copy);
+  margin: 13px 0;
+}
+#output ul {
+  padding-left: 18px;
+}
+#output li {
+  margin: 0.6em 0;
+}
+#output small {
+  font-size: 12px;
+  color: var(--muted);
+}
+#output a:not(.downloads a),
+#output > button {
+  color: var(--accent);
+  margin: 12px 20px 0 0;
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#output .downloads {
+  margin: 20px 0;
+}
+#output .art {
+  display: block;
+  margin: 24px 0 16px;
+  height: 108px;
+  width: auto;
+}
+#output .tags {
+  margin: 18px 0;
+}
+#output .entry {
+  border-bottom: 1px solid var(--line);
+}
+.calendar {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-columns: 1fr;
+  gap: 2px;
+  margin: 12px 0;
+}
+.calendar i {
+  background: var(--green);
+  aspect-ratio: 1;
+  border-radius: 1px;
+}
+.calendar i:first-child {
+  grid-row: 4;
+}
+.monitor {
+  display: grid;
+  align-content: space-evenly;
+  justify-items: center;
+}
+.eye-host {
+  width: 94%;
+  aspect-ratio: 1.75;
+}
+.desk {
+  height: min(21vh, 175px);
+  width: 100%;
+}
+.overlay {
+  inset: 0;
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+.modebar {
+  font-size: 12px;
+  background: var(--card);
+  color: var(--copy);
+  gap: 12px;
+}
+.modebar b {
+  background: var(--accent);
+  color: var(--bg);
+  padding: 4px 14px;
+}
+.shortcuts {
+  margin-left: auto;
+  padding-right: 20px;
+}
+#command {
+  padding: 5px 18px;
+  gap: 7px;
+}
+#command input {
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  color: var(--fg);
+  font-size: 15px;
+  border: none;
+  padding: 6px 2px;
+  caret-color: var(--accent);
+}
+#command input::placeholder {
+  color: var(--muted);
+}
+#command button {
+  color: var(--green);
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.choices button {
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 4px;
+}
+.choices button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.choices i {
+  background: var(--accent);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.choices i:first-child {
+  margin-left: auto;
+}
+@media (max-width: 979px),
+  (max-height: 589px),
+  (prefers-reduced-motion: reduce) {
+  .workspace {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+  .monitor,
+  .overlay {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  #terminal {
+    height: 96dvh;
+    width: 96vw;
+    font-size: 13px;
+  }
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .file-list {
+    display: flex;
+    overflow-x: auto;
+    padding: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .file-list button {
+    width: auto;
+    white-space: nowrap;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+  }
+  .file-list button span,
+  .shortcuts {
+    display: none;
+  }
+  .terminal-top {
+    padding: 4px 12px;
+    gap: 10px;
+  }
+  .terminal-top strong {
+    font-size: 12px;
+  }
+  .file-pane {
+    padding: 16px;
+  }
+  .shell-label {
+    font-size: 12px;
+    margin-bottom: 15px;
+  }
+  .path {
+    margin-bottom: 14px;
+  }
+  .choices button {
+    gap: 2px;
+    padding: 0 6px;
+  }
+  .choices i {
+    width: 6px;
+    height: 6px;
+  }
+  #command {
+    padding-inline: 10px;
+  }
+  #command input {
+    font-size: 16px;
+  }
+  .calendar {
+    gap: 1px;
+  }
+  #nav {
+    font-size: 13px;
+  }
+}
+@media (max-height: 820px) and (min-width: 901px) {
+  .hero-grid {
+    padding-block: 28px 34px;
+  }
+  .toolstrip {
+    margin-top: 10px;
+  }
+  h1 {
+    font-size: clamp(62px, min(7.45vw, 11vh), 95px);
+  }
+}
