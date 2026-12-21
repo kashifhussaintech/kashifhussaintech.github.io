@@ -225,7 +225,7 @@ files.set("help", () => {
     ["Enter", "Open the selected file"],
     [":theme", "Choose colours, or type theme paper"],
     [":projects", "Open the first project"],
-    [":cv", "Find the CV, résumé and cover letter"],
+    [":cv", "Find the CV and cover letter"],
     [":contact", "Reach Kashif"],
     ["Esc / :q", "Close the terminal"],
   ]) {
@@ -314,7 +314,6 @@ $("#command").onsubmit = (e) => {
   const aliases = {
     "fake-news": "fake-news-detection",
     cv: "documents",
-    resume: "documents",
     projects: "polygen",
     ls: "help",
     about: "whoami",
