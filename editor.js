@@ -1,3 +1,4 @@
+import { projects } from "./projects.js";
 import { createWatch } from "./watch.js";
 import { palettes, days } from "./schemes.js";
 
@@ -75,12 +76,27 @@ files.set("whoami", () => {
 files.set("experience", () =>
   section(
     "Experience",
-    ...[...document.querySelectorAll(".tl li")].slice(0, 2).map(storyBlock),
+    ...[...document.querySelectorAll("#story .tl li")].slice(0, 2).map(storyBlock),
   ),
 );
 for (const card of document.querySelectorAll(".door")) {
   const title = card.querySelector("h3").textContent;
   const slug = title.toLowerCase().replaceAll(" ", "-");
+  const project = projects[card.dataset.project];
+  if (project) {
+    card.querySelector(".links button").onclick = () => show(slug);
+    files.set(slug, () => {
+      section(
+        project.title,
+        ...project.details.map((paragraph) => node("p", paragraph)),
+        node("h3", "Built with"),
+        card.querySelector(".tags").cloneNode(true),
+      );
+      if (project.githubUrl) screen.append(link("View code", project.githubUrl));
+      if (project.liveDemoUrl) screen.append(link("Live demo", project.liveDemoUrl));
+    });
+    continue;
+  }
   files.set(slug, () => {
     const picture = card.querySelector(".art").cloneNode(true);
     const details = [...card.querySelectorAll("p")].map((p) =>
@@ -96,6 +112,12 @@ for (const card of document.querySelectorAll(".door")) {
     );
   });
 }
+files.set("vehicle-safety", () =>
+  section(
+    "Smart vehicle safety · Research proposal",
+    ...Array.from(document.querySelectorAll("#vehicle-safety li"), storyBlock),
+  ),
+);
 files.set("skills", () => {
   section("Skills and training");
   for (const group of document.querySelectorAll("#proof .card")) {
