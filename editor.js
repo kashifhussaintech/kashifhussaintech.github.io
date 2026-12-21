@@ -76,7 +76,7 @@ files.set("whoami", () => {
 files.set("experience", () =>
   section(
     "Experience",
-    ...[...document.querySelectorAll(".tl li")].slice(0, 2).map(storyBlock),
+    ...[...document.querySelectorAll("#story .tl li")].slice(0, 2).map(storyBlock),
   ),
 );
 for (const card of document.querySelectorAll(".door")) {
@@ -112,6 +112,12 @@ for (const card of document.querySelectorAll(".door")) {
     );
   });
 }
+files.set("vehicle-safety", () =>
+  section(
+    "Smart vehicle safety · Research proposal",
+    ...Array.from(document.querySelectorAll("#vehicle-safety li"), storyBlock),
+  ),
+);
 files.set("skills", () => {
   section("Skills and training");
   for (const group of document.querySelectorAll("#proof .card")) {

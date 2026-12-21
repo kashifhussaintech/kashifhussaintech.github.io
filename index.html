@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg+xml" href="kh.svg" />
     <meta
       name="description"
-      content="Portfolio of Mohammad Kashif Hussain: AI/ML engineer in training, Python, NLP and 3D generation projects. Based in Hyderabad."
+      content="Mohammad Kashif Hussain, a computer science student in Hyderabad, shares his work on Python APIs, browser testing and 3D generation."
     />
     <meta name="theme-color" content="#1A1818" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,7 +31,7 @@
           "name": "Mohammad Kashif Hussain",
           "url": "https://kashifhussaintech.github.io/",
           "image": "https://kashifhussaintech.github.io/kashif.jpg",
-          "description": "Final-year B.Tech CSM student in Hyderabad working on 3D generation, NLP and generative AI.",
+          "description": "Final-year computer science student in Hyderabad working on Python APIs, browser automation and AI applications.",
           "affiliation": {
             "@type": "CollegeOrUniversity",
             "name": "CMR College of Engineering & Technology"
@@ -53,7 +53,7 @@
     <script src="portfolio.js?v=contact-2" defer></script>
     <script src="motion.js" defer></script>
     <link rel="stylesheet" href="editor.css?v=contact-2" />
-    <script type="module" src="editor.js?v=projects-1"></script>
+    <script type="module" src="editor.js?v=vehicle-1"></script>
   </head>
   <body>
     <svg
@@ -105,7 +105,7 @@
         </button>
         <nav id="nav" aria-label="Main">
           <a href="#work">Work</a><a href="#story">Story</a
-          ><a href="#proof">Proof</a><a href="#letter">Letter</a
+          ><a href="#proof">Skills</a><a href="#letter">Letter</a
           ><a
             class="cv-link"
             href="resume.pdf"
@@ -135,7 +135,7 @@
               Hi, I'm Kashif.<br />
               I build
               <em
-                >AI tools<svg
+                >APIs<svg
                   aria-hidden="true"
                   viewBox="0 0 242 17"
                   preserveAspectRatio="none"
@@ -144,17 +144,17 @@
                     d="M2 14Q103 -5 239 7Q139 4 42 16Q105 6 185 5Q102 3 2 14Z"
                   /></svg
               ></em>
-              <span>that run.</span>
+              <span>and AI tools.</span>
             </h1>
             <p class="lede">
-              Final-year B.Tech student in Hyderabad working on 3D generation,
-              NLP and generative AI. I like projects that go from a notebook to
-              something you can open in a browser. Currently looking for paid
-              internships and full-time roles.
+              I'm a final-year computer science student in Hyderabad. At Infotact,
+              I kept coming back to one testing problem. When a button
+              moves or its label changes, how do you know your test still
+              clicks the right one?
             </p>
             <div class="cta">
               <button class="btn" data-open>
-                Hire me
+                Contact me
                 <svg aria-hidden="true" class="icon">
                   <use href="#ne" />
                 </svg></button
@@ -312,13 +312,14 @@
                 points="117.5,14.5 119.4,22.9 121.2,31.4 122.9,39.9 124.5,48.4 125.9,57.0 127.2,65.6 128.4,74.2 129.5,82.9 130.4,91.6 131.2,100.3"
               />
             </svg>
-            <div class="n">01 · Flagship · In development</div>
+            <div class="n">01 · In development</div>
             <h3 class="serif">PolyGen</h3>
             <p>
-              A text-to-3D and image-to-3D generator. The UI and API run locally
-              and hand the heavy Shap-E inference to a Hugging Face ZeroGPU
-              Space, then return a GLB model you can rotate and download. A mesh
-              report shows dimensions and geometry warnings.
+              Give PolyGen a prompt or an image and you get a 3D model you
+              can rotate in the browser. The local API sends the request to
+              Shap-E on Hugging Face ZeroGPU. I added a report so you can check
+              the model’s dimensions and spot mesh problems before downloading
+              the GLB file.
             </p>
             <div class="tags">
               <span>Python</span><span>FastAPI</span><span>React</span
@@ -334,13 +335,13 @@
                 href="https://github.com/kashifhussaintech/PolyGen"
                 target="_blank"
                 rel="noopener"
-                >GitHub repo →</a
+                >View code →</a
               ><a
                 class="lnk"
                 href="https://huggingface.co/spaces/Kashif7781/polygen-3d-generator"
                 target="_blank"
                 rel="noopener"
-                >Live Space →</a
+                >Try it →</a
               >
             </div>
           </article>
@@ -393,11 +394,11 @@
             <div class="n">02</div>
             <h3 class="serif">OmniSight</h3>
             <p>
-              When a page changes, OmniSight helps browser tests find elements
-              again and checks that each action still works. <b>My part:</b> I
-              built locator recovery and validation with Python and Playwright
-              at Infotact Solutions, connected FastAPI to a React dashboard and
-              stored run history in SQLite.
+              When a test loses track of a button, OmniSight looks for it
+              again. At Infotact, I used Python and Playwright to rank possible
+              matches and check what happened after the click. I stored each
+              run in SQLite and connected the React dashboard to FastAPI so
+              developers could review failures.
             </p>
             <div class="tags">
               <span>Python</span><span>Playwright</span><span>FastAPI</span
@@ -451,12 +452,11 @@
             <div class="n">03</div>
             <h3 class="serif">Fake News Detection</h3>
             <p>
-              An NLP system that reads a news article and labels it real or
-              fake. Reached 89% accuracy with tuned Logistic Regression and
-              Random Forest models, checked with precision, recall, F1 and
-              ROC-AUC. <b>My part:</b> text cleaning, TF-IDF features, model
-              training and tuning, and the Flask inference API, in a self-guided
-              team project.
+              Our team trained a classifier to predict whether a news article
+              was labelled real or fake. I cleaned the text, built TF-IDF
+              features and tuned logistic regression and random forest models.
+              We measured 89% accuracy. I also built the Flask API that returns
+              predictions.
             </p>
             <div class="tags">
               <span>Python</span><span>scikit-learn</span><span>NLTK</span
@@ -469,7 +469,7 @@
                 href="https://github.com/kashifhussaintech/fake-news-detection"
                 target="_blank"
                 rel="noopener"
-                >GitHub repo →</a
+                >View code →</a
               >
             </div>
           </article>
@@ -525,11 +525,10 @@
             <div class="n">04</div>
             <h3 class="serif">GeneNet</h3>
             <p>
-              A full-stack bioinformatics web app that pulls from UniProt,
-              STRING and PDB/AlphaFold to explore links between genes, proteins,
-              diseases and drugs. <b>My part:</b> the gene and protein
-              exploration UI, and an SQLite cache for API responses using
-              parameterized queries and expiry timestamps.
+              GeneNet brings together records from UniProt, STRING, PDB and
+              AlphaFold. I built the interface for exploring genes and proteins
+              and wrote a SQLite cache that reuses API responses until they
+              expire.
             </p>
             <div class="tags">
               <span>Python</span><span>Flask</span><span>React</span
@@ -542,7 +541,7 @@
                 href="https://github.com/kashifhussaintech/GeneNet"
                 target="_blank"
                 rel="noopener"
-                >GitHub repo →</a
+                >View code →</a
               >
             </div>
           </article>
@@ -563,7 +562,7 @@
               They can redeem their stars for shopping and food rewards.
             </p>
             <p>
-              <b>Individual contribution</b><br />I built the database that
+              I built the database that
               records each child’s completed levels, earned stars and reward
               redemptions.
             </p>
@@ -580,7 +579,7 @@
             </svg>
             <div class="n">06</div>
             <h3 class="serif">NemoPulse</h3>
-            <p>NemoPulse lets you log expenses and check budgets offline. Speak a transaction, scan a receipt or try a change in spending to see how it affects your cash flow.</p>
+            <p>NemoPulse lets you log expenses and check budgets offline. You can dictate a purchase, scan a receipt or see how a planned expense would affect your balance.</p>
             <div class="tags">
               <span>React Native</span><span>Expo</span><span>TypeScript</span><span>Python</span><span>FastAPI</span>
             </div>
@@ -595,7 +594,7 @@
             </svg>
             <div class="n">07</div>
             <h3 class="serif">PostLens</h3>
-            <p>PostLens filters the past 24 hours of LinkedIn posts for US C2C contract roles. It tailors résumés, emails recruiters and pulls their replies back into the same workflow.</p>
+            <p>PostLens looks for US C2C contracts in LinkedIn posts from the past 24 hours. It tailors a résumé for each role, emails the recruiter and collects replies.</p>
             <div class="tags">
               <span>Python</span><span>Playwright</span><span>Flask</span><span>Groq</span><span>Gemini</span><span>Gmail SMTP</span><span>IMAP</span>
             </div>
@@ -639,7 +638,6 @@
             <div class="org">
               Top 200 in the idea phase, Top 150 in the prototype phase
             </div>
-            <p>One of many hackathons I entered, listed below.</p>
           </li>
           <li class="rv">
             <div class="when">2023 — Aug 2027 (expected)</div>
@@ -648,15 +646,53 @@
               CMR College of Engineering &amp; Technology · CGPA 8.5/10
             </div>
             <p>
-              Computer Science with AI and ML.
+              I’m in my final year at CMRCET in Hyderabad.
+            </p>
+          </li>
+        </ul>
+      </section>
+      <section id="vehicle-safety" class="wrap split" aria-labelledby="vehicle-title">
+        <div class="wrap">
+          <div class="eyebrow rv">Research proposal</div>
+          <h2 class="serif rv" id="vehicle-title">Smart vehicle safety</h2>
+        </div>
+        <ul class="tl">
+          <li class="rv">
+            <h3>Before the car starts</h3>
+            <p>
+              Could a sensor in the steering wheel detect alcohol before the
+              driver starts the car? My idea is to keep the ignition locked
+              if the reading exceeds a set limit. I’d first need to test how
+              reliably the sensor measures alcohol.
+            </p>
+          </li>
+          <li class="rv">
+            <h3>One minute without steering input</h3>
+            <p>
+              I’d compare the car’s speed with movement of the steering wheel.
+              If the car is moving and the wheel stays still for a minute,
+              the seat would vibrate and the driver’s guardians would get an alert.
+            </p>
+            <p>
+              A driver on a straight road might barely move the wheel.
+              That’s the first case I’d test for false alarms.
+            </p>
+          </li>
+          <li class="rv">
+            <h3>Testing lane changes</h3>
+            <p>
+              I’d use a driving simulator to study whether the car could
+              change lanes if the driver failed to respond. The simulation
+              would check lane markings and nearby traffic. The one-minute
+              timer alone would never trigger a lane change.
             </p>
           </li>
         </ul>
       </section>
       <section id="proof" class="wrap">
         <div class="wrap">
-          <div class="eyebrow rv">Proof</div>
-          <h2 class="serif rv">Certificates, hackathons, skills</h2>
+          <div class="eyebrow rv">Skills</div>
+          <h2 class="serif rv">Skills, training and events</h2>
           <div class="cols">
             <div class="card rv">
               <h3 class="serif">Certifications</h3>
@@ -680,7 +716,7 @@
                   development and platform administration
                 </li>
                 <li>
-                  Elevate Box · Five months of Python, React and FastAPI testing
+                  Five months of training in Python, React and FastAPI testing
                 </li>
                 <li>
                   Smart Interviews · One year of Java programming and practical
@@ -802,11 +838,10 @@
             dashboard so a developer can look back through a failed run.
           </p>
           <p>
-            That habit of checking the result carried over to PolyGen, a 3D
-            generation tool I'm building. Once I could rotate a generated object
-            in the browser, I wanted to know how big it was and whether the mesh
-            had any problems. I added a report that shows both before a user
-            downloads the file.
+            I also helped set up continuous integration for PolyGen at
+            Infotact. When I tried the 3D viewer, I wanted to know how big
+            the model was and whether its mesh had problems. I added a report
+            that answers both questions before you download the file.
           </p>
           <p>
             I want to work on a team that builds tools around machine learning
@@ -846,9 +881,9 @@
           <div class="eyebrow">Paid internships · Full-time roles</div>
           <h2 class="serif">Contact</h2>
           <p class="lede">
-            I'm looking for paid internships and full-time opportunities in AI,
-            ML and generative AI. Tell me what you need and I'll reply as soon
-            as I can.
+            I’m looking for backend, AI and automation roles in Hyderabad
+            or remotely. If you’re hiring, I’d like to hear what your team
+            is building.
           </p>
           <a
             id="contact-email"
@@ -858,7 +893,7 @@
           >
           <div class="cta">
             <button class="btn" data-open>
-              Hire me
+              Contact me
               <svg aria-hidden="true" class="icon">
                 <use href="#ne" />
               </svg></button
