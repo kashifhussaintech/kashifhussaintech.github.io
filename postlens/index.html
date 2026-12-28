@@ -42,7 +42,8 @@ article h2{position:relative;padding-left:63px}article h2:before{position:absolu
 <p id=feedback role=status></p>
 <label>To<input id=to type=email readonly></label>
 <label>Subject<input id=subject maxlength=160></label><label>Message<textarea id=body maxlength=2500></textarea></label>
-<div class=row><button id=gmail class=primary>Review in Gmail ↗</button><button id=copy>Copy message</button><button id=send hidden>Approve &amp; send</button></div>
+<div style="padding:14px;background:#f0f5ee;border-radius:12px;margin-bottom:14px"><label>Attach posters<input id=upload type=file multiple accept="image/png,image/jpeg,image/webp"></label><div id=preview style="overflow-wrap:anywhere"></div><small id=tips></small><label><input id=guard type=checkbox checked style="display:inline;width:auto;height:auto"> Block duplicate Gmail handoffs</label><small>Direct SMTP always blocks duplicate messages.</small></div>
+<div class=row><button id=selfDraft>Test draft in Gmail ↗</button><button id=eml>Download email (.eml)</button><button id=testSend hidden>Send test to myself</button><button id=gmail class=primary>Review in Gmail ↗</button><button id=copy>Copy message</button><button id=send hidden>Approve &amp; send</button></div>
 <p id=result role=status></p></section></dialog>
 <script>
 const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;')
@@ -152,13 +153,13 @@ let x=await r.json();if(!r.ok)throw Error(x.error);return x
 const drafts=new Map()
 $('details').onclose=()=>{if(current)drafts.set(current.url,['sender','offer','subject','body','feedback'].map(id=>id==='feedback'?$(id).textContent:$(id).value))}
 function openProfile(p){
-current=p
+current=p;previews();$('guard').checked=true
 $('info').innerHTML='<h2>'+esc(p.name)+'</h2><b>'+esc(p.route||p.type)+'</b><p>'+esc([p.address,p.city,'CA','USA'].filter(Boolean).join(', '))+'</p><p>'+esc(p.products)+'</p>'+contact(p)+'<p>'+esc(p.note||'Confirm who reviews new suppliers before sharing product details.')+'</p>'+links(p)+'<p><small>'+esc(p.checked||'Source date unavailable')+' · Delivery unverified</small></p>'+(p.name==='SBMA Shop'?'<a target="_blank" href="https://www.sbma.net/about/contactus">Museum phone directory ↗</a>':'')
 $('result').textContent='';$('check').textContent=''
 $('to').value=valid(p.email)?p.email:''
 $('gmail').disabled=!$('to').value
 $('send').hidden=!local||!base.includes(p)||!$('to').value
-$('details').showModal();$('details').scrollTop=0
+$('testSend').hidden=$('send').hidden;$('details').showModal();$('details').scrollTop=0
 let previous=drafts.get(p.url)
 if(previous){['sender','offer','subject','body'].forEach((id,i)=>$(id).value=previous[i]);$('feedback').textContent=previous[4]}else draft()
 if(local&&base.includes(p)){
@@ -188,20 +189,70 @@ if(p===current&&prompt.endsWith($('body').value)){$('body').value=out.trim();$('
 }catch{if(current===p)$('feedback').textContent='AI unavailable. Showing the template. Use a browser with on-device AI or the private Ollama app.'}
 finally{$('generate').disabled=false}}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('subject').value+'\n\n'+$('body').value);$('result').textContent='Copied.'}catch{$('body').select();$('result').textContent='Press Ctrl+C to copy.'}}
-$('gmail').onclick=()=>{
-if(!valid(current.email)||!$('body').value.trim())return
-let params=new URLSearchParams({view:'cm',fs:'1',to:current.email,su:$('subject').value,body:$('body').value})
-window.open('https://mail.google.com/mail/?'+params,'_blank','noopener')
-$('result').textContent='Finish in Gmail. This dashboard has not sent anything.'}
-$('send').onclick=async()=>{
+const images=new Map(),enc=new TextEncoder()
+const pack=p=>images.get(p.url)||[]
+const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('')
+function previews(){
+$('upload').value=''
+$('preview').innerHTML=pack(current).map((f,i)=>`<div class=row><img width="74" height="74" style="object-fit:contain" alt="Poster preview" src="${f.src}"><span>${esc(f.name)} · ${Math.ceil(f.size/1024)} KB</span><button data-remove="${i}">Remove</button></div>`).join('')
+$('tips').textContent=pack(current).length?'The .eml file and direct SMTP include these posters. Gmail links cannot attach files. Add them with the paperclip in Gmail.':'PNG, JPEG or WebP · Up to 3 posters, 8 MB total. Kept in this tab.'
+}
+$('preview').onclick=e=>{let i=e.target.dataset.remove;if(i!=null){pack(current).splice(Number(i),1);previews()}}
+$('upload').onchange=async()=>{
+const p=current,chosen=[...$('upload').files],files=pack(p),errors=[]
+images.set(p.url,files);$('upload').disabled=true
+try{for(let f of chosen){
+if(!['image/jpeg','image/png','image/webp'].includes(f.type)||!f.size||f.size>8388608){errors.push('Choose a valid image under 8 MB.');continue}
+const bytes=await f.arrayBuffer(),key=await hash(bytes)
+if(files.some(x=>x.key===key)){errors.push('Duplicate image skipped.');continue}
+if(files.length>=3||files.reduce((t,x)=>t+x.size,0)+f.size>8388608){errors.push('Attachment limit reached.');continue}
+let src=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)})
+const im=new Image();im.src=src;await im.decode()
+if(im.naturalWidth*im.naturalHeight>40000000){errors.push('Image dimensions too large.');continue}
+files.push({key,src,size:f.size,name:f.name.replace(/[^a-zA-Z0-9._-]/g,'_').slice(-95),mime:f.type})
+}}catch{errors.push('Could not read that image.')}finally{$('upload').disabled=false;if(current===p){previews();$('result').textContent=errors.join(' ')}}}
+const b64=s=>btoa(Array.from(enc.encode(s),c=>String.fromCharCode(c)).join(''))
+const wrap64=s=>s.match(/.{1,76}/g).join('\r\n')
+function collect(test=false){
+if($('upload').disabled||(!test&&!valid($('to').value))||!$('body').value.trim()||!$('subject').value.trim()){throw Error('Finish uploads and check recipient, subject and message.')}
+return {to:$('to').value,subject:$('subject').value,body:$('body').value,files:pack(current).slice()}}
+function emailFile(m){
+let sep='pl_'+crypto.randomUUID(),lines=['X-Unsent: 1','To: '+m.to,'Subject: '+(m.subject.match(/.{1,14}/gu)||[]).map(s=>'=?UTF-8?B?'+b64(s)+'?=').join('\r\n '),'MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+sep+'"','','--'+sep,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',wrap64(b64(m.body))]
+for(let f of m.files)lines.push('--'+sep,'Content-Type: '+f.mime,'Content-Disposition: attachment; filename="'+f.name+'"','Content-Transfer-Encoding: base64','',wrap64(f.src.split(',')[1]))
+return lines.concat('--'+sep+'--','').join('\r\n')}
+$('eml').onclick=()=>{try{let m=collect(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([emailFile(m)],{type:'message/rfc822'}));a.download='PostLens-draft.eml';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('result').textContent='Draft downloaded with '+m.files.length+' attachments. Nothing sent.'}catch(e){$('result').textContent=e.message}}
+const normMail=x=>x.trim().toLowerCase().replace(/\s+/g,' ')
+async function fingerprint(m){return 'pl-out-'+await hash(enc.encode(JSON.stringify([m.to,m.subject,m.body,...m.files.map(f=>f.key).sort()].map(normMail))))}
+const opened=new Set()
+$('gmail').onclick=()=>handoff(false)
+$('selfDraft').onclick=()=>handoff(true)
+async function handoff(test){
+try{
+const m=collect(test)
+if(test){let address=prompt('Your test inbox address (replaces the buyer):');if(!address)return;if(!valid(address.trim()))throw Error('Enter a valid email address.');m.to=address.trim();m.subject='[PostLens test] '+m.subject}
+const key=await fingerprint(m)
+if($('guard').checked&&(opened.has(key)||localStorage.getItem(key))){$('result').textContent='Duplicate blocked. This draft was already opened in Gmail. Check Drafts and Sent first. Disable the handoff guard to reopen.';return}
+if(m.files.length&&!confirm('Gmail needs manual attachments. Add the '+m.files.length+' poster(s) with the paperclip before sending. Continue?'))return
+let params=new URLSearchParams({view:'cm',fs:'1',to:m.to,su:m.subject,body:m.body})
+let w=window.open('about:blank','_blank')
+if(!w)throw Error('Allow popups to open Gmail.')
+w.opener=null;w.location.href='https://mail.google.com/mail/?'+params
+opened.add(key);try{localStorage.setItem(key,new Date().toISOString())}catch{}
+$('result').textContent='Gmail opened. '+(m.files.length?'Attach the posters manually. ':'')+'Sending is not confirmed.'
+}catch(e){$('result').textContent=e.message}}
+async function direct(test){
 let p=current
-if(!$('sender').value.trim()||!$('body').value.includes($('sender').value.trim())){$('result').textContent='Include your sender identity in the message first.';return}
-if(!confirm('Send this exact message to '+p.email+' now?'))return
-$('send').disabled=true
-try{let x=await api('send',{url:p.url,subject:$('subject').value,body:$('body').value});if(current===p)$('result').textContent=x.status}
-catch(e){if(current===p)$('result').textContent=e.message}
-finally{$('send').disabled=false}}
-
+try{
+let m=collect()
+if(!test&&(!$('sender').value.trim()||!m.body.includes($('sender').value.trim())))throw Error('Include your sender identity first.')
+if(!confirm('Send to '+(test?'your configured SMTP inbox':p.email)+' with '+m.files.length+' attachments?'))return
+$('send').disabled=$('testSend').disabled=true
+let x=await api('send',{url:p.url,test,subject:m.subject,body:m.body,files:m.files.map(f=>({mime:f.mime,name:f.name,data:f.src.split(',')[1]}))})
+if(current===p)$('result').textContent=x.status
+}catch(e){if(current===p)$('result').textContent=e.message}
+finally{$('send').disabled=$('testSend').disabled=false}}
+$('send').onclick=()=>direct(false)
+$('testSend').onclick=()=>direct(true)
 const endpoint="https://data.lacity.org/resource/6rrh-rzua.json?$select=location_account,dba_name,city,zip_code,primary_naics_description&$where=city%3D'LOS%20ANGELES'%20AND%20(naics%20like%20'442%25'%20OR%20naics%20like%20'4491%25')%20AND%20dba_name%20%3E%20%27%27&$limit=100"
 function registryRows(data,time){
 if(!Array.isArray(data))throw Error('Invalid response')
