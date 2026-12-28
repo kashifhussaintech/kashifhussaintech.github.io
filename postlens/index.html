@@ -7,7 +7,7 @@ textarea{width:100%;min-height:168px;font:15px/1.5 system-ui;border:1px solid #c
 @media(max-width:920px){.stats div{gap:7px;padding:0 5%}.hero:after{background:linear-gradient(90deg,#133f38 38%,transparent 86%)}.hero p{max-width:320px}}
 @media(max-width:740px){.stats{grid-template-columns:1fr 1fr}.stats div{margin:10px 0}.stats div:nth-child(2){border:0}.hero{padding:23px 20px 122px}.hero svg{width:100%;height:145px;bottom:0;top:auto}.hero:after{background:linear-gradient(#133f38 0 49%,transparent 74%)}.hero p{font-size:14px}.hero small{letter-spacing:1px}header strong{font-size:23px}nav{gap:1px}nav button{padding:9px;font-size:13px}header>div{justify-content:space-around;gap:9px}.stats svg{width:30px;height:30px;padding:6px}.stats small{font-size:12px}.stats strong{font-size:21px}.list{margin-top:14px}article{padding:17px}#filters{padding:14px}select,input{padding:9px;font-size:14px}article h2{font-size:22px}article>small{margin-top:-24px}.hero h1{font-size:35px}#count{margin:8px 0 0}main{padding:14px 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,dialog[open],dialog[open]::backdrop{animation:none!important;transition:none!important;transform:none!important}}
-article h2{position:relative;padding-left:63px}article h2:before{position:absolute;left:0;top:0}article>small{margin-top:-5px}article>p{margin-top:5px}#apiBar{margin:16px 0;padding:13px 18px;background:#e4efe8;border:1px solid #c8ded0;border-radius:13px;font-size:14px}#apiBar button{padding:8px 13px}#apiBar a{font-size:13px}#connection{font-weight:600}#apiBar small{display:block;font-weight:400;margin-top:3px}article h2{overflow-wrap:anywhere}</style>
+article h2{position:relative;padding-left:63px}article h2:before{position:absolute;left:0;top:0}article>small{margin-top:-5px}article>p{margin-top:5px}#apiBar{margin:16px 0;padding:13px 18px;background:#e4efe8;border:1px solid #c8ded0;border-radius:13px;font-size:14px}#apiBar button{padding:8px 13px}#apiBar a{font-size:13px}#connection{font-weight:600}#apiBar small{display:block;font-weight:400;margin-top:3px}article h2{overflow-wrap:anywhere}#filters{grid-template-columns:repeat(4,minmax(0,1fr))}#filters>button{height:45px}#sort{width:auto}.scroll{overflow:auto;grid-column:1/-1}table{border-collapse:collapse;background:#fff;width:100%;min-width:850px;text-align:left;font-size:14px}th,td{padding:14px;border-bottom:1px solid #dce6df;max-width:265px;overflow-wrap:anywhere}th{background:#17483e;color:#fff}td button[data-view]{text-align:left;padding:0;border:0;font-weight:700}tr:hover td{background:#f2f7f2}.score{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;color:#45605b}.score span{padding:4px 7px;background:#edf2ee;border-radius:5px}#providers,#totals{display:block;margin:7px 0;white-space:pre-wrap}.actions{justify-content:flex-start;margin:8px 0}.actions button{font-size:13px;padding:8px 12px}#past{max-width:245px}@media(max-width:800px){#filters{grid-template-columns:repeat(2,minmax(0,1fr))}#past{max-width:100%}}</style>
 <header><div><strong>Post<i>Lens</i></strong><nav><button class=on id=all>Find buyers</button><button id=saved>Saved buyers</button></nav></div></header>
 <main><section class="hero">
 <svg viewBox="0 0 760 208" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
@@ -31,9 +31,9 @@ article h2{position:relative;padding-left:63px}article h2:before{position:absolu
 <path fill="url(#mist)" d="M0 0H760V208H0Z"/>
 </svg>
 <div><small>CALIFORNIA &nbsp; / &nbsp; UNITED STATES</small><h1>Home decor buyers</h1><p>Explore retailers and find where to submit your collection.</p></div></section>
-<div id=apiBar class=row><div><span id=connection role=status>Connecting to LA Open Data…</span><small>City of Los Angeles · Furniture and home furnishings registry · Up to 100 records</small></div><div class=row><a id=endpoint target="_blank" rel=noopener>View API response ↗</a><button id=refresh>Refresh API</button></div></div><div id=stats class=stats></div><form id=filters><label>Product or keyword<input id=q value="Home decor" type=search></label><label>Country<select><option>United States (USA)</option></select></label><label>State<select><option>California</option></select></label><label>Business type<select id=kind><option value="">All types</option><option>Retailer</option><option>Showroom</option><option>Museum shop</option><option>Vendor route</option><option>With email</option><option>Missing email</option><option>LA registry</option></select></label><button class=primary>Search buyers</button></form>
+<div id=apiBar class=row><div><span id=connection role=status>Connecting to LA Open Data…</span><small>City of Los Angeles · Furniture and home furnishings registry · Up to 100 records</small></div><div class=row><a id=endpoint target="_blank" rel=noopener>View API response ↗</a><button id=refresh>Refresh API</button></div></div><div id=stats class=stats></div><form id=filters><label>Product or keyword<input id=q value="Home decor" type=search></label><label>Country<select><option>United States (USA)</option></select></label><label>State<select><option>California</option></select></label><label>Business type<select id=kind><option value="">All types</option><option>Retailer</option><option>Showroom</option><option>Museum shop</option><option>Vendor route</option><option>With email</option><option>Missing email</option><option>LA registry</option></select></label><label>City<input id=city type=search placeholder="All cities"></label><label>Maximum results<select id=limit><option value="">All results</option><option>10</option><option>25</option><option>50</option><option>100</option></select></label><label>Recent searches<select id=past></select></label><button class=primary>Search buyers</button></form>
 <div class=row><p id=msg role=status>Public business listings · Confirm purchasing interest directly.</p><button id=live>Load more from OpenStreetMap ↗</button></div>
-<div class=row><h2 id=count></h2><div class=row><select id=sort aria-label="Sort buyers"><option>Vendor contacts first</option><option>Business A–Z</option><option>City A–Z</option></select><button id=csv>↓ Export CSV</button></div></div><section class=list id=list></section>
+<div class="row actions"><button id=reset>Clear filters</button><button id=forget>Clear history</button><button id=switch>Table view</button><button id=bulk>Save visible</button></div><small id=totals></small><details><summary>API performance &amp; contact scoring</summary><small id=providers></small><p>One point each for a city, website, email with valid format and phone. Contact coverage does not verify purchasing intent or email delivery. Duplicate checks use business name and city.</p></details><div class=row><h2 id=count></h2><div class=row><select id=sort aria-label="Sort buyers"><option>Vendor contacts first</option><option>Business A–Z</option><option>City A–Z</option><option>Contact coverage</option></select><button id=csv>↓ Export CSV</button></div></div><section class=list id=list></section>
 <footer>Business sources checked 28 Dec 2026. Saved profiles stay in this browser. Live listings © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> via Overpass.</footer></main>
 <dialog id=details><div class=row><small>BUYER PROFILE</small><button onclick="this.closest('dialog').close()">Close ×</button></div><div id=info></div><p id=check role=status></p><section id=studio><h3>Outreach studio</h3><small>Drafts stay in this tab. Check every claim before sending.</small>
 <label>Your name and business<input id=sender maxlength=120 placeholder="Name, company"></label>
@@ -63,40 +63,83 @@ saved=saved.map(x=>base.find(p=>p.url===x.url)||x)
 const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()
 const paths=['M3 21V4H15V21M15 10H21V21H3M7 8H11M7 12H11M7 16H11','M2 5H22V19H2ZM2 6L12 13L22 6','M2 12A10 10 0 1 0 22 12A10 10 0 1 0 2 12M2 12H22M12 2Q3 12 12 22Q21 12 12 2','M3 6H21V21H3ZM8 6V3H16V6M3 11L12 14L21 11M12 12V16']
 $('sort').onchange=render
+const quality=p=>[!!p.city,!!site(p.website),valid(p.email),!!p.phone].filter(Boolean).length
+const channel=p=>p.osm?'OpenStreetMap':p.registry?'LA registry':'Official site'
+const maps=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([p.name,p.city,'CA',p.address].join(' '))
+const report={la:'Awaiting response',osm:'Not requested'}
+let recent=[],compact=false
+try{recent=JSON.parse(localStorage.getItem('pl-history'))||[]}catch{}
+function historyView(){
+$('past').innerHTML='<option value="">Search history ('+recent.length+')</option>'+recent.map((s,i)=>'<option value="'+i+'">'+esc([s.q||'All',s.city||'All cities',s.kind||'All types',s.limit||'All results'].join(' · '))+'</option>').join('')
+}
+const parameters=['q','city','kind','limit']
+function remember(){
+let rec=Object.fromEntries(parameters.map(id=>[id,$(id).value]))
+recent=[rec,...recent.filter(r=>JSON.stringify(r)!==JSON.stringify(rec))].slice(0,15)
+try{localStorage.setItem('pl-history',JSON.stringify(recent))}catch{}
+historyView()
+}
+$('past').onchange=e=>{let rec=recent[e.target.value];if(rec){parameters.forEach(id=>$(id).value=rec[id]);only=false;render()}}
+$('reset').onclick=()=>{parameters.forEach(id=>$(id).value='');$('past').value='';render()}
+$('forget').onclick=()=>{recent=[];try{localStorage.removeItem('pl-history')}catch{}historyView()}
+$('city').oninput=$('limit').onchange=render
+$('switch').onclick=()=>{compact=!compact;render()}
+$('bulk').onclick=()=>{
+let known=new Set(saved.map(p=>p.url)),add=rows.filter(p=>!known.has(p.url))
+saved.push(...add)
+try{localStorage.setItem('pl-ca-v1',JSON.stringify(saved));$('msg').textContent=add.length+' newly saved · '+(rows.length-add.length)+' already saved'}catch{$('msg').textContent='Saved in this tab only.'}
+render()}
+function summary(){
+$('providers').textContent='LA Open Data · '+report.la+'   |   OpenStreetMap · '+report.osm
+}
+function badge(p){return '<div class="score"><span>'+quality(p)+'/4 fields</span><span>'+(valid(p.email)?'Email format OK · unverified':p.email?'Check email format':'Email missing')+'</span><a target="_blank" rel="noopener" href="'+maps(p)+'">Maps ↗</a></div>'}
+function table(){
+$('list').innerHTML='<div class="scroll"><table><thead><tr><th>Business / city</th><th>Type / source</th><th>Contact details</th><th>Coverage</th><th>Shortlist</th></tr></thead><tbody>'+rows.map((p,i)=>`<tr><td><button data-view="${i}">${esc(p.name)} ↗</button><br>${esc(p.city)}</td><td>${esc(p.type)}<br><a href="${esc(p.url)}" target="_blank" rel="noopener">${channel(p)} ↗</a></td><td>${contact(p)}<br>${p.website?'<a target="_blank" rel="noopener" href="'+esc(site(p.website))+'">Website ↗</a>':'Website missing'}</td><td>${badge(p)}</td><td><button data-save="${i}">${saved.some(x=>x.url===p.url)?'Remove':'+ Save'}</button></td></tr>`).join('')+'</tbody></table></div>'
+}
+historyView()
+
 function render(){
 let words=norm($('q').value).split(/\s+/),k=$('kind').value
 rows=(only?saved:base.concat(registry,extra)).filter(p=>(!k||(k==='LA registry'?p.registry:k==='Vendor route'?p.route:k==='With email'?valid(p.email):k==='Missing email'?!valid(p.email):p.type===k))&&words.every(w=>norm(['home decor',p.name,p.city,p.type,p.products,p.address].join(' ')).includes(w)))
+rows=rows.filter(p=>norm(p.city).includes(norm($('city').value)))
 let order=$('sort').selectedIndex
-rows.sort((a,b)=>order===1?a.name.localeCompare(b.name):order===2?a.city.localeCompare(b.city):Number(!!b.route)-Number(!!a.route))
+rows.sort((a,b)=>order===3?quality(b)-quality(a):order===1?a.name.localeCompare(b.name):order===2?a.city.localeCompare(b.city):Number(!!b.route)-Number(!!a.route))
+let matches=rows.length
+rows=rows.slice(0,Number($('limit').value)||matches)
+$('bulk').disabled=!rows.length||only
+$('totals').textContent=rows.length+' shown of '+matches+' matches · '+rows.filter(p=>saved.some(x=>x.url===p.url)).length+' already saved · '+rows.filter(p=>quality(p)===4).length+' with all four fields'
+$('switch').textContent=compact?'Card view':'Table view'
+summary()
 $('saved').textContent='Saved buyers ('+saved.length+')'
 $('saved').classList.toggle('on',only);$('all').classList.toggle('on',!only)
 $('count').textContent=rows.length+' buyer prospect'+(rows.length===1?'':'s')
 $('stats').innerHTML=[['Profiles',rows.length],['Listed emails',rows.filter(x=>valid(x.email)).length],['Websites',rows.filter(x=>x.website).length],['Vendor routes',rows.filter(x=>x.route).length]].map(([k,v],i)=>'<div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg><small>'+k+'</small><strong>'+v+'</strong></div>').join('')
 $('csv').disabled=!rows.length
-$('list').innerHTML=rows.map((p,i)=>`<article><div class=row><b>${esc(p.type)}</b>${p.route?'<em>'+esc(p.route)+'</em>':'<small>'+(p.registry?'LA Open Data':p.osm?'OpenStreetMap':'General contact')+'</small>'}</div><h2 data-initial="${esc(p.name.charAt(0))}">${esc(p.name)}</h2><small>${esc(p.city)}, CA · USA</small><p>${esc(p.products)}</p><div>${contact(p)}</div>${links(p)}<div class=row><button class=primary data-view="${i}">View profile →</button><button data-save="${i}">${saved.some(x=>x.url===p.url)?'✓ Saved · Remove':'+ Save buyer'}</button></div></article>`).join('')||'<p>No profiles here yet. Clear the keyword and filters or save a buyer first.</p>'
+$('list').innerHTML=rows.map((p,i)=>`<article><div class=row><b>${esc(p.type)}</b>${p.route?'<em>'+esc(p.route)+'</em>':'<small>'+(p.registry?'LA Open Data':p.osm?'OpenStreetMap':'General contact')+'</small>'}</div><h2 data-initial="${esc(p.name.charAt(0))}">${esc(p.name)}</h2><small>${esc(p.city)}, CA · USA</small><p>${esc(p.products)}</p><div>${contact(p)}</div>${links(p)}${badge(p)}<div class=row><button class=primary data-view="${i}">View profile →</button><button data-save="${i}">${saved.some(x=>x.url===p.url)?'✓ Saved · Remove':'+ Save buyer'}</button></div></article>`).join('')||'<p>No profiles here yet. Clear the keyword and filters or save a buyer first.</p>'
+if(compact&&rows.length)table()
 }
 function contact(p){return [p.phone?'<a href="tel:'+p.phone.replace(/[^0-9+]/g,'')+'">'+esc(p.phone)+'</a>':'',valid(p.email)?'<a href="mailto:'+esc(p.email)+'">'+esc(p.email)+'</a>':''].filter(Boolean).join(' · ')||(p.registry?'Email and phone not listed':'See source for contact options')}
 $('list').onclick=e=>{
 let d=e.target.dataset
 if(d.save!=null){let p=rows[d.save];saved=saved.some(x=>x.url===p.url)?saved.filter(x=>x.url!==p.url):saved.concat(p);try{localStorage.setItem('pl-ca-v1',JSON.stringify(saved))}catch{$('msg').textContent='Storage unavailable. Export CSV before leaving.'}render()}
 if(d.view!=null)openProfile(rows[d.view])}
-$('filters').onsubmit=e=>{e.preventDefault();only=false;render();$('msg').textContent='Showing California matches from the loaded directory.'}
+$('filters').onsubmit=e=>{e.preventDefault();remember();render();$('msg').textContent='Showing California matches from the loaded directory.'}
 $('q').oninput=$('kind').onchange=render
-$('all').onclick=()=>{only=false;render()};$('saved').onclick=()=>{only=true;$('q').value='';$('kind').value='';render()}
-$('csv').onclick=()=>{let cols=['name','city','state','country','address','type','products','phone','email','route','website','url','checked'],quote=v=>'"'+String(v||'').replace(/^([=+@-])/,"'$1").replaceAll('"','""')+'"'
-let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[cols.join(','),...rows.map(p=>cols.map(c=>quote(({...p,state:'California',country:'USA'})[c])).join(','))].join('\r\n')],{type:'text/csv'}));a.download='California-buyers.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('all').onclick=()=>{only=false;render()};$('saved').onclick=()=>{only=true;parameters.forEach(id=>$(id).value='');render()}
+$('csv').onclick=()=>{let cols=['name','city','state','country','address','type','products','phone','email','route','website','url','checked','provider','coverage','maps'],quote=v=>'"'+String(v||'').replace(/^([=+@-])/,"'$1").replaceAll('"','""')+'"'
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[cols.join(','),...rows.map(p=>cols.map(c=>quote(({...p,provider:channel(p),coverage:quality(p)+'/4',maps:maps(p),state:'California',country:'USA'})[c])).join(','))].join('\r\n')],{type:'text/csv'}));a.download='California-buyers.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('live').onclick=async()=>{
-$('live').disabled=true;$('msg').textContent='Looking up California home decor shops…'
+const start=performance.now();let dup=0;$('live').disabled=true;$('msg').textContent='Looking up California home decor shops…'
 try{
 let query='[out:json][timeout:25];nwr["shop"~"^(interior_decoration|houseware|furniture)$"]["name"]["addr:city"]["addr:state"="CA"](32.5,-124.5,42,-114.1);out tags 150;'
 let r=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(query),{signal:AbortSignal.timeout(32000)})
 if(!r.ok)throw Error()
 let data=await r.json();if(data.remark)throw Error()
 let seen=new Set(base.concat(registry).map(p=>norm(p.name+p.city))),fresh=[]
-for(let item of data.elements){let t=item.tags,city=t['addr:city'],name=t.name,key=norm(name+city);if(!city||!name||seen.has(key)||!['CA','California'].includes(t['addr:state']||'CA'))continue;seen.add(key)
+for(let item of data.elements){let t=item.tags,city=t['addr:city'],name=t.name,key=norm(name+city);if(seen.has(key)){dup++;continue}if(!city||!name||!['CA','California'].includes(t['addr:state']||'CA'))continue;seen.add(key)
 fresh.push({website:site(t.website||t['contact:website']),checked:new Date().toISOString(),name,city,type:'Retailer',address:[t['addr:housenumber'],t['addr:street']].filter(Boolean).join(' '),products:t.shop.replaceAll('_',' '),phone:t.phone||t['contact:phone']||'',email:t.email||t['contact:email']||'',route:'',url:'https://www.openstreetmap.org/'+item.type+'/'+item.id,osm:true})}
-extra=fresh;only=false;render();$('msg').textContent=extra.length+' additional listings loaded from OpenStreetMap. Current filters apply.'
-}catch{$('msg').textContent='Live lookup unavailable. Showing previously loaded profiles only.'}finally{$('live').disabled=false}}
+report.osm=fresh.length+' unique, '+dup+' duplicates, '+Math.round(performance.now()-start)+' ms';extra=fresh;only=false;render();$('msg').textContent=extra.length+' additional listings loaded from OpenStreetMap. Current filters apply.'
+}catch{report.osm='Unavailable after '+Math.round(performance.now()-start)+' ms';summary();$('msg').textContent='Live lookup unavailable. Showing previously loaded profiles only.'}finally{$('live').disabled=false}}
 function links(p){
 if(p.registry)return '<div class=row><a href="https://www.google.com/search?q='+encodeURIComponent(p.name+' Los Angeles '+p.address+' official website contact')+'" target="_blank" rel="noopener">Find website ↗</a><a target="_blank" rel="noopener" href="'+esc(p.url)+'">Registry source ↗</a></div>'
 let web=site(p.website)
@@ -165,32 +208,35 @@ if(!Array.isArray(data))throw Error('Invalid response')
 const seen=new Set(base.concat(extra).map(x=>norm(x.name+x.city))),out=[]
 for(const r of data){
 let name=String(r.dba_name||'').trim(),key=norm(name+'Los Angeles')
-if(!name||r.city!=='LOS ANGELES'||!r.location_account||seen.has(key))continue
+if(!name||r.city!=='LOS ANGELES'||!r.location_account)continue
+if(seen.has(key)){report.dup++;continue}
 seen.add(key)
 out.push({name,city:'Los Angeles',address:'ZIP '+String(r.zip_code||'').slice(0,5),type:'Retailer',products:r.primary_naics_description||'Home furnishings',phone:'',email:'',route:'',website:'',url:'https://data.lacity.org/resource/6rrh-rzua.json?location_account='+encodeURIComponent(r.location_account)+'&$select=dba_name,city,zip_code,primary_naics_description,location_start_date',checked:time,registry:true,note:'City business registration. The registry does not list purchasing contacts. Confirm the website and supplier contact before reaching out.'})
 }
 return out
 }
 function setRegistry(data,time){
-const next=registryRows(data,time)
+report.dup=0;const next=registryRows(data,time)
 registry=next
 saved=saved.map(p=>registry.find(r=>r.url===p.url)||p)
 render()
 }
 async function loadRegistry(){
 if($('refresh').disabled)return
-$('refresh').disabled=true
+const start=performance.now();$('refresh').disabled=true
 $('connection').textContent='Requesting Los Angeles registry data…'
 try{
 let response=await fetch(endpoint,{cache:'no-store',signal:AbortSignal.timeout(18000)})
 if(!response.ok)throw Error('HTTP '+response.status)
 let data=await response.json(),time=new Date().toISOString()
 setRegistry(data,time)
+report.la=data.length+' fetched, '+registry.length+' unique, '+report.dup+' duplicates, '+Math.round(performance.now()-start)+' ms'
 $('connection').textContent='LA API connected · '+registry.length+' listings · '+new Date(time).toLocaleTimeString()
 try{localStorage.setItem('pl-la-cache1',JSON.stringify({data,time}))}catch{}
 }catch(e){
 $('connection').textContent='LA API unavailable · '+(registry.length?'Last successful data from '+new Date(registry[0].checked).toLocaleString():'Showing other sources only')
-}finally{$('refresh').disabled=false}
+report.la='Unavailable after '+Math.round(performance.now()-start)+' ms'
+}finally{summary();$('refresh').disabled=false}
 }
 $('refresh').onclick=loadRegistry
 $('endpoint').href=endpoint
