@@ -26,7 +26,20 @@ article h2{position:relative;padding-left:63px}article h2:before{position:absolu
 <dialog id=details><div class=row><small>BUYER PROFILE</small><button onclick="this.closest('dialog').close()">Close ×</button></div><div id=info></div><p id=check role=status></p><section id=studio><h3>Outreach studio</h3><small>Check your recipient and wording. Drafts remain in this tab until you open Gmail or export.</small>
 <label>Your name and business<input id=sender maxlength=120 placeholder="Name, company"></label>
 <label>Offer or requirement<input id=offer value="Home decor" maxlength=350></label>
-<label>Drafting method<select id=engine><option value=auto>Automatic · ready models or local matching</option><option value=model>SmolLM2 · browser AI (model download)</option><option value=match>Instant · local phrase matching</option></select></label><div class=row><button id=generate class=primary>Draft with AI</button><button id=template>Use template</button></div>
+<section id=templates style="background:#f6f3e8;padding:15px;border-radius:12px;margin:12px 0">
+<label>Email template<select id=pattern></select></label>
+<small id=matched></small>
+<details id=custom><summary>Edit or create a template</summary>
+<label>Template name<input id=titleT maxlength=48 placeholder="e.g. Woven baskets"></label>
+<label>Keywords, separated by commas<input id=tags maxlength=200 placeholder="basket, rattan, storage"></label>
+<small>Use {buyer}, {city}, {product}, {sender} and {category}. Templates are saved in this browser.</small>
+<label>Subject template<input id=line maxlength=160></label>
+<label>Message template<textarea id=letter maxlength=2200></textarea></label>
+<div class=row><button id=storeT>Save template</button><button id=removeT>Delete saved template</button></div>
+<small id=notice role=status></small></details>
+<button id=template>Preview email</button>
+<section id=sample hidden><h3 id=mailTitle></h3><p id=mailText style="white-space:pre-wrap;overflow-wrap:anywhere"></p><button class=primary id=useT>Apply to draft</button></section></section>
+<label>Drafting method<select id=engine><option value=auto>Automatic · ready models or local matching</option><option value=model>SmolLM2 · browser AI (model download)</option><option value=match>Instant · local phrase matching</option></select></label><div class=row><button id=generate class=primary>Draft with AI</button></div>
 <p id=feedback role=status></p><section id=reviewDraft hidden style="background:#edf4ec;padding:14px;border-radius:12px"><label>Suggested message<textarea id=proposal maxlength=2500></textarea></label><div class=row><button class=primary id=applyText>Apply suggestion</button><button id=discardText>Keep original</button></div></section>
 <label>To<input id=to type=email readonly></label>
 <label>Subject<input id=subject maxlength=160></label><label>Message<textarea id=body maxlength=2500></textarea></label>
@@ -152,6 +165,7 @@ $('send').hidden=!local||!base.includes(p)||!$('to').value
 $('testSend').hidden=$('send').hidden;$('details').showModal();$('details').scrollTop=0
 let previous=drafts.get(p.url)
 if(previous){['sender','offer','subject','body'].forEach((id,i)=>$(id).value=previous[i]);$('feedback').textContent=previous[4]}else draft()
+$('custom').open=false;matchT()
 if(local&&base.includes(p)){
 $('check').textContent='Checking the official page…'
 api('refresh',{url:p.url}).then(x=>{if(current!==p)return;$('check').textContent=x.status+' · '+new Date().toLocaleTimeString()+(x.phone?' · '+x.phone:'')}).catch(()=>{if(current===p)$('check').textContent='Refresh failed. Showing last sourced details.'})
@@ -160,8 +174,63 @@ function draft(){
 let p=current,offer=$('offer').value.trim()||'home decor',name=$('sender').value.trim()
 $('subject').value=(p.name==='SBMA Shop'?'Product Submission Form request':'Supplier inquiry')+' — '+offer
 $('body').value='Hello '+p.name+' team,\n\nI’m reaching out about '+offer+'. I noticed your focus on '+p.products.toLowerCase()+'.\n\n'+(p.name==='SBMA Shop'?'Could you send me your Product Submission Form and review guidelines?':'Are you reviewing new suppliers in this category? If so, who should receive a short catalog and wholesale pricing?')+'\n\nThank you'+(name?',\n'+name:'!')
-$('feedback').textContent='Editable template. Use Draft with AI to personalize it.'}
-$('template').onclick=()=>{if(confirm('Replace the subject and message with a fresh template?')){active=0;$('reviewDraft').hidden=true;draft()}}
+$('feedback').textContent='Choose a template or request a suggestion above.'}
+const builtins=[
+['Home decor','home decor, decor, accessories','Home decor selection for {buyer}','Which styles are you considering for your next seasonal refresh? May I send a short selection with dimensions and wholesale prices?'],
+['Handloom & textiles','handloom, throws, throw, cotton, linen, bedding, textiles, textile, cushion, blanket, towels','Textile sourcing for {buyer}','Which sizes, fibers and colors are you sourcing this season? Would your team prefer a swatch set or a digital line sheet first?'],
+['Singing bowls & wellness','singing bowl, singing bowls, tibetan, yoga, meditation, wellness, sound bath','Wellness collection for {buyer}','Would your buyer find sound samples, bowl dimensions and material details helpful? Please let me know how you review new wellness products.'],
+['Ceramics & tabletop','ceramic, ceramics, vase, vases, pottery, tableware, stoneware, mugs','Ceramics for {buyer}','Are you looking for individual pieces or coordinated sets? I would be glad to discuss finishes, dimensions and protective packaging.'],
+['Lighting','lighting, lamp, lamps, chandelier, pendant','Lighting requirements for {buyer}','What fixture types and finishes are you considering? Please share any electrical specifications and certification requirements for your review.'],
+['Furniture','furniture, chairs, chair, tables, sofa, seating, wooden','Furniture sourcing for {buyer}','Which dimensions, finishes and delivery windows matter most to your team? I can tailor a proposal to those requirements.'],
+['Rugs & carpets','rug, rugs, carpet, carpets, kilim','Rug selection for {buyer}','Which sizes and weaving styles would suit your current assortment? Would material swatches be useful before a pricing discussion?'],
+['Art & handmade gifts','art, gift, gifts, handmade, artisan, handicrafts, sculpture','Gift collection for {buyer}','Does your selection process include a review of materials and maker stories? Could you share the guidelines for submitting a collection?'],
+['Wholesale inquiry','wholesale, bulk, moq, pricing','Wholesale inquiry for {buyer}','Could you share your typical opening order, preferred delivery window and pricing format?'],
+['Vendor submission','vendor, submission, submissions','Product submission request for {buyer}','Could you send the product submission form and let me know which images and specifications to include?'],
+['General introduction','','{product} inquiry for {buyer}','Who reviews new suppliers for this category, and what information would they like to see first?']
+].map(([name,tags,subject,ask])=>({name,tags,subject,body:'Hello {buyer} team,\n\nI’m writing about {product} for your {city} location. '+ask+'\n\nThank you,\n{sender}'}))
+let customTemplates=[]
+try{const t=JSON.parse(localStorage.getItem('pl-custom-1'));if(Array.isArray(t))customTemplates=t}catch{}
+const selections=()=>customTemplates.concat(builtins)
+function chooseT(){
+let t=selections()[Number($('pattern').value)]
+if(!t)return
+$('sample').hidden=true;$('notice').textContent=''
+$('titleT').value=t.name;$('tags').value=t.tags;$('line').value=t.subject;$('letter').value=t.body
+$('removeT').hidden=!customTemplates.includes(t)
+$('matched').textContent=t.tags?'Keywords · '+t.tags:'Any product'
+}
+function matchT(selected){
+const words=v=>' '+norm(v).replace(/[^a-z0-9]+/g,' ').trim()+' '
+let choices=selections(),text=words($('offer').value)
+let idx=choices.findIndex(t=>t.tags.split(',').some(k=>k.trim()&&text.includes(words(k))))
+if(current?.name==='SBMA Shop'&&(idx<0||choices[idx]?.name==='Home decor'))idx=choices.length-2
+$('pattern').innerHTML=choices.map((t,i)=>'<option value="'+i+'">'+(i<customTemplates.length?'Saved · ':'')+esc(t.name)+'</option>').join('')
+$('pattern').value=String(selected??(idx<0?choices.length-1:idx));chooseT()
+}
+$('pattern').onchange=chooseT
+$('offer').oninput=()=>{if(!$('custom').open)matchT();$('sample').hidden=true}
+for(let name of ['sender','line','letter'])$(name).oninput=()=>{$('sample').hidden=true}
+function writeT(list){
+try{localStorage.setItem('pl-custom-1',JSON.stringify(list));customTemplates=list;return true}catch{$('notice').textContent='Browser storage is unavailable.';return false}}
+$('storeT').onclick=()=>{
+const t={name:$('titleT').value.trim(),tags:$('tags').value.trim(),subject:$('line').value.trim(),body:$('letter').value.trim()}
+if(!Object.values(t).every(Boolean)||!t.tags.split(',').some(v=>v.trim())){$('notice').textContent='Enter a name, keywords, subject and message.';return}
+const other=customTemplates.filter(x=>norm(x.name)!==norm(t.name))
+if(other.length<customTemplates.length&&!confirm('Replace the saved template with this name?'))return
+if(writeT([t,...other])){matchT(0);$('notice').textContent='Saved in this browser.'}
+}
+$('removeT').onclick=()=>{let i=Number($('pattern').value);if(customTemplates[i]&&confirm('Delete this saved template?')&&writeT(customTemplates.filter((_,n)=>i!==n)))matchT()}
+$('template').onclick=()=>{
+let fields={buyer:current.name,city:current.city,category:current.products,product:$('offer').value.trim(),sender:$('sender').value.trim()}
+let fill=v=>v.replace(/\{(buyer|city|category|product|sender)\}/g,(_,k)=>fields[k]).trim().replace(/Thank you,$/,'Thank you!')
+let title=fill($('line').value),body=fill($('letter').value)
+if(!fields.product||!title||!body||title.length>160||body.length>2500){$('matched').textContent='Check the offer, subject (160 characters) and message (2,500 characters).';return}
+$('mailTitle').textContent=title;$('mailText').textContent=body;$('sample').hidden=false
+}
+$('useT').onclick=()=>{
+active=0;$('reviewDraft').hidden=true;$('subject').value=$('mailTitle').textContent;$('body').value=$('mailText').textContent;$('sample').hidden=true
+$('feedback').textContent='Template applied. Check the recipient and your signature.';$('body').focus()
+}
 let worker,seq=0,active=0
 function offlineModel(prompt,progress){
 if(!worker){
