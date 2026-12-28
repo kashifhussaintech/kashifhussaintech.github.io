@@ -151,7 +151,7 @@ const nation=c=>names.of(c)
 $('country').innerHTML='<option value="">All countries</option>'+countryCodes.sort((a,b)=>nation(a).localeCompare(nation(b))).map(c=>'<option value="'+c+'">'+esc(nation(c))+'</option>').join('')
 const region=p=>p.state??'California',code=p=>p.iso||'US',place=p=>[p.city,region(p),nation(code(p))].filter(Boolean).join(', ')
 const sectors=[
-[/handloom|cotton|fabric|textile|silk|yarn|throws?|linen|curtain/,'fabric|sewing|curtain|houseware','Textiles'],
+[/handloom|cotton|fabric|textile|silk|yarn|throws?|linen|curtain/,'fabric|sewing|curtain','Textiles'],
 [/coffee|espresso|roaster/,'coffee','Coffee'],
 [/\btea\b|matcha/,'tea','Tea'],
 [/lighting|lights?|lamp/,'lighting','Lighting'],
